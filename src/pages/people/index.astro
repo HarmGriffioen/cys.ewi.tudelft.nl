@@ -1,0 +1,174 @@
+---
+import Base from '../../layouts/Base.astro';
+import PersonCard from '../../components/PersonCard.astro';
+import { getAreas, getPeople, ROLE_TITLES } from '../../lib/data';
+
+const people = await getPeople();
+const areas = await getAreas();
+const byId = new Map(people.map((p) => [p.id, p]));
+const roles = ['faculty', 'postdoc', 'phd', 'support'] as const;
+
+const areaLabels = (keys: string[]) =>
+  areas.filter((a) => keys.includes(a.id)).map((a) => ({ number: a.data.number, title: a.data.title, key: a.id }));
+const supervisorNames = (ids: { id: string }[]) =>
+  ids.map((s) => byId.get(s.id)?.data.name.split(' ').slice(-1)[0]).filter(Boolean) as string[];
+---
+
+<Base
+  title="People"
+  heading="People"
+  intro="Faculty, postdocs, PhD candidates and staff. Each name links to a personal page or TU Delft profile."
+>
+  <div class="filter" data-filter hidden>
+    <span class="filter-label" id="filter-label">Highlight an area</span>
+    <div class="filter-buttons" role="group" aria-labelledby="filter-label">
+      <button type="button" data-area="" aria-pressed="true">All</button>
+      {
+        areas.map((a) => (
+          <button type="button" data-area={a.id} aria-pressed="false">
+            <b>{a.data.number}</b> {a.data.title}
+          </button>
+        ))
+      }
+    </div>
+    <p class="filter-status meta" role="status" data-status></p>
+  </div>
+
+  {
+    roles.map((role) => {
+      const group = people.filter((p) => p.data.role === role);
+      if (group.length === 0) return null;
+      return (
+        <section class="group" aria-labelledby={`role-${role}`}>
+          <div class="section-head">
+            <h2 id={`role-${role}`}>{ROLE_TITLES[role]}</h2>
+            <span class="meta">{group.length}</span>
+          </div>
+          <ul class:list={['cards', role === 'faculty' && 'cards-large']}>
+            {group.map((p) => (
+              <PersonCard
+                person={p}
+                size={role === 'faculty' ? 'large' : 'small'}
+                areaLabels={role === 'support' ? [] : areaLabels(p.data.areas)}
+                supervisors={role === 'phd' || role === 'postdoc' ? supervisorNames(p.data.supervisors) : []}
+              />
+            ))}
+          </ul>
+        </section>
+      );
+    })
+  }
+</Base>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-filter]');
+  if (root) {
+    root.hidden = false;
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('button[data-area]')];
+    const cards = [...document.querySelectorAll<HTMLElement>('.card[data-areas]')];
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+
+    const apply = (area: string) => {
+      let shown = 0;
+      for (const card of cards) {
+        const match = !area || card.dataset.areas!.split(' ').includes(area);
+        card.classList.toggle('is-dimmed', !match);
+        if (match) shown++;
+      }
+      for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.area === area));
+      const label = buttons.find((b) => b.dataset.area === area)?.textContent?.replace(/^\d\s*/, '').trim();
+      status.textContent = area ? `${shown} people in ${label}; others are dimmed.` : '';
+      const url = new URL(location.href);
+      if (area) url.searchParams.set('area', area);
+      else url.searchParams.delete('area');
+      history.replaceState(null, '', url);
+    };
+
+    for (const b of buttons) b.addEventListener('click', () => apply(b.dataset.area ?? ''));
+    const initial = new URL(location.href).searchParams.get('area') ?? '';
+    if (buttons.some((b) => b.dataset.area === initial)) apply(initial);
+  }
+</script>
+
+<style>
+  .filter {
+    margin-bottom: var(--s5);
+  }
+
+  .filter-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-bottom: var(--s1);
+  }
+
+  .filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s1);
+  }
+
+  .filter button {
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--navy);
+    background: var(--paper);
+    border: 1px solid var(--navy);
+    padding: 0.4rem 0.85rem;
+    cursor: pointer;
+    transition:
+      background-color 0.2s var(--ease-out),
+      color 0.2s var(--ease-out);
+  }
+
+  .filter button b {
+    font-family: var(--font-slab);
+    color: var(--cyan-ink);
+  }
+
+  .filter button:hover {
+    background: var(--cyan-wash);
+  }
+
+  .filter button[aria-pressed='true'] {
+    background: var(--cyan);
+    border-color: var(--cyan);
+  }
+
+  .filter button[aria-pressed='true'] b {
+    color: var(--navy);
+  }
+
+  .filter-status {
+    min-height: 1.5em;
+    margin-top: var(--s1);
+  }
+
+  .group + .group {
+    margin-top: var(--s6);
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+    gap: var(--s5) var(--s4);
+  }
+
+  .cards-large {
+    grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+  }
+
+  .cards :global(.card.is-dimmed) {
+    opacity: 0.28;
+    filter: grayscale(1);
+  }
+
+  @media (max-width: 40rem) {
+    .cards,
+    .cards-large {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--s4) var(--s3);
+    }
+  }
+</style>

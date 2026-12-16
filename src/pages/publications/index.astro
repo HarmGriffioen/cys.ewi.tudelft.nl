@@ -1,0 +1,292 @@
+---
+import Base from '../../layouts/Base.astro';
+import PubList from '../../components/PubList.astro';
+import { getPeople, makeMemberMatcher, publications, pubsSince, TIERS, type Publication } from '../../lib/data';
+
+const people = await getPeople();
+const isMember = makeMemberMatcher(people);
+const authorsInData = new Set(publications.flatMap((p) => p.members));
+const filterPeople = people.filter((p) => authorsInData.has(p.id));
+
+const slug = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/&/g, 'and')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+/** Tiers 1-4: one heading per venue, venues in the order of venues.mjs (by count within tier). */
+const named = TIERS.filter((t) => t.id < 5).map((tier) => {
+  const inTier = publications.filter((p) => p.tier === tier.id);
+  const venues = new Map<string, Publication[]>();
+  for (const p of inTier) venues.set(p.venue, [...(venues.get(p.venue) ?? []), p]);
+  return {
+    tier,
+    venues: [...venues.entries()]
+      .map(([name, pubs]) => ({ name, id: slug(name), pubs }))
+      .sort((a, b) => (tier.id === 1 ? 0 : b.pubs.length - a.pubs.length)),
+  };
+});
+// Top-tier venues keep their canonical order: S&P, USENIX Security, CCS, NDSS.
+const canonical = ['IEEE S&P', 'USENIX Security', 'ACM CCS', 'NDSS'];
+named[0].venues.sort((a, b) => canonical.indexOf(a.name) - canonical.indexOf(b.name));
+
+const other = publications.filter((p) => p.tier === 5);
+const total = publications.length;
+---
+
+<Base
+  title="Publications"
+  heading="Publications"
+  intro={`Where we publish: ${total} papers since ${pubsSince}, grouped by venue.`}
+>
+  <nav slot="panel" class="toc" aria-label="Venues">
+    {
+      named.map(
+        ({ tier, venues }) =>
+          venues.length > 0 && (
+            <div class="toc-group">
+              <p class="toc-tier">{tier.title}</p>
+              <ul>
+                {venues.map((v) => (
+                  <li>
+                    <a href={`#${v.id}`}>{v.name}</a> <span class="toc-count">{v.pubs.length}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ),
+      )
+    }
+    {
+      other.length > 0 && (
+        <p class="toc-other">
+          <a href="#other">Other venues</a> <span class="toc-count">{other.length}</span>
+        </p>
+      )
+    }
+  </nav>
+
+  <div class="filter" data-pubfilter hidden>
+    <label for="member">Show papers by</label>
+    <select id="member">
+      <option value="">Everyone in the group</option>
+      {filterPeople.map((p) => <option value={p.id}>{p.data.name}</option>)}
+    </select>
+    <p class="meta" role="status" data-status></p>
+  </div>
+
+  {
+    publications.length === 0 && (
+      <p class="empty">
+        No publications loaded yet. Run <code>npm run pubs</code> to fetch them from ORCID, or wait for the next scheduled
+        build.
+      </p>
+    )
+  }
+
+  {
+    named.map(
+      ({ tier, venues }) =>
+        venues.length > 0 && (
+          <section class="tier" aria-labelledby={`tier-${tier.id}`} data-block>
+            <h2 id={`tier-${tier.id}`} class="tier-title">
+              {tier.title}
+            </h2>
+            {venues.map((v) => (
+              <section class="venue" id={v.id} aria-labelledby={`${v.id}-h`} data-block>
+                <h3 id={`${v.id}-h`} class="venue-title">
+                  {v.name} <span class="venue-count meta">{v.pubs.length}</span>
+                </h3>
+                <PubList pubs={v.pubs} isMember={isMember} />
+              </section>
+            ))}
+          </section>
+        ),
+    )
+  }
+
+  {
+    other.length > 0 && (
+      <section class="tier" id="other" aria-labelledby="tier-5" data-block>
+        <h2 id="tier-5" class="tier-title">
+          Other venues
+        </h2>
+        <PubList pubs={other} isMember={isMember} showVenue />
+      </section>
+    )
+  }
+</Base>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-pubfilter]');
+  if (root) {
+    root.hidden = false;
+    const select = root.querySelector<HTMLSelectElement>('select')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const pubs = [...document.querySelectorAll<HTMLElement>('.pub[data-members]')];
+    const blocks = [...document.querySelectorAll<HTMLElement>('[data-block]')].reverse();
+
+    const apply = (who: string) => {
+      let shown = 0;
+      for (const p of pubs) {
+        const match = !who || p.dataset.members!.split(' ').includes(who);
+        p.hidden = !match;
+        if (match) shown++;
+      }
+      // Hide venue and tier sections that end up empty (inner blocks first).
+      for (const b of blocks) b.hidden = !b.querySelector('.pub:not([hidden])');
+      status.textContent = who ? `${shown} papers by ${select.selectedOptions[0].text}.` : '';
+      const url = new URL(location.href);
+      if (who) url.searchParams.set('by', who);
+      else url.searchParams.delete('by');
+      history.replaceState(null, '', url);
+    };
+
+    select.addEventListener('change', () => apply(select.value));
+    const initial = new URL(location.href).searchParams.get('by');
+    if (initial && [...select.options].some((o) => o.value === initial)) {
+      select.value = initial;
+      apply(initial);
+    }
+  }
+</script>
+
+<style>
+  .toc {
+    margin-top: var(--s4);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .toc-group + .toc-group {
+    margin-top: var(--s3);
+  }
+
+  .toc-tier {
+    font-family: var(--font-slab);
+    font-weight: 700;
+    font-size: 0.875rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .toc ul {
+    list-style: none;
+    columns: 2;
+    column-gap: var(--s3);
+  }
+
+  .toc li {
+    break-inside: avoid;
+    padding: 0.1rem 0;
+  }
+
+  .toc a {
+    font-weight: 500;
+  }
+
+  .toc-count {
+    font-variant-numeric: tabular-nums;
+    opacity: 0.85;
+  }
+
+  .toc-other {
+    margin-top: var(--s3);
+  }
+
+  .filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s1) var(--s2);
+    margin-bottom: var(--s5);
+  }
+
+  .filter label {
+    font-weight: 500;
+  }
+
+  .filter select {
+    appearance: none;
+    font: inherit;
+    color: var(--navy);
+    background: var(--paper)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%230c2340' stroke-width='1.75'/%3E%3C/svg%3E")
+      no-repeat right 0.75rem center;
+    border: 1px solid var(--navy);
+    border-radius: 0;
+    padding: 0.45rem 2.5rem 0.45rem 0.75rem;
+    min-width: 16rem;
+    cursor: pointer;
+  }
+
+  .filter select:hover {
+    background-color: var(--cyan-wash);
+  }
+
+  .filter select:focus-visible {
+    outline: 3px solid var(--navy);
+    outline-offset: 2px;
+  }
+
+  .filter .meta {
+    flex-basis: 100%;
+    min-height: 1.5em;
+  }
+
+  .tier + .tier {
+    margin-top: var(--s7);
+  }
+
+  .tier-title {
+    font-size: 1.625rem;
+    padding-top: var(--s2);
+    border-top: 1px solid var(--navy);
+  }
+
+  .venue {
+    margin-top: var(--s5);
+    scroll-margin-top: var(--s4);
+  }
+
+  .venue-title {
+    font-size: 1.25rem;
+    margin-bottom: var(--s2);
+    display: flex;
+    align-items: baseline;
+    gap: var(--s1);
+  }
+
+  .venue-title::before {
+    content: '';
+    width: 0.6rem;
+    height: 0.6rem;
+    background: var(--cyan);
+    flex: none;
+    transform: translateY(-0.1rem);
+  }
+
+  .venue-count {
+    font-family: var(--font-text);
+    font-weight: 400;
+  }
+
+  #other {
+    scroll-margin-top: var(--s4);
+  }
+
+  #other :global(.pubs) {
+    margin-top: var(--s4);
+  }
+
+  .empty code {
+    background: var(--cyan-wash);
+    padding: 0.1em 0.35em;
+  }
+
+  @media (max-width: 60rem) {
+    .toc ul {
+      columns: 2;
+    }
+  }
+</style>

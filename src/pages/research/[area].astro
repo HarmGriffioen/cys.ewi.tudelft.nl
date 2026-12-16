@@ -1,0 +1,213 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PersonCard from '../../components/PersonCard.astro';
+import PubList from '../../components/PubList.astro';
+import { getAreas, getPeople, inArea, makeMemberMatcher, publications, type Area } from '../../lib/data';
+
+export async function getStaticPaths() {
+  const areas = await getAreas();
+  return areas.map((area, i) => ({
+    params: { area: area.id },
+    props: { area, prev: areas[i - 1], next: areas[i + 1] },
+  }));
+}
+
+interface Props {
+  area: Area;
+  prev?: Area;
+  next?: Area;
+}
+
+const { area, prev, next } = Astro.props;
+const { Content } = await render(area);
+
+const people = await getPeople();
+const byId = new Map(people.map((p) => [p.id, p]));
+const members = people.filter((p) => inArea(p, area.id) && p.data.role !== 'support');
+const isMember = makeMemberMatcher(people);
+
+const areaAuthors = new Set(members.filter((p) => p.data.role === 'faculty' || p.data.role === 'postdoc').map((p) => p.id));
+const recent = publications.filter((p) => p.members.some((m) => areaAuthors.has(m))).slice(0, 8);
+
+const supervisorNames = (ids: { id: string }[]) =>
+  ids.map((s) => byId.get(s.id)?.data.name.split(' ').slice(-1)[0]).filter(Boolean) as string[];
+---
+
+<Base
+  title={area.data.title}
+  heading={area.data.title}
+  numeral={area.data.number}
+  intro={area.data.summary}
+>
+  <div class="prose">
+    <Content />
+  </div>
+
+  {
+    area.data.topics.length > 0 && (
+      <section class="section" aria-labelledby="topics">
+        <div class="section-head">
+          <h2 id="topics">Topics and who works on them</h2>
+        </div>
+        <dl class="topics">
+          {area.data.topics.map((t) => (
+            <div class="topic">
+              <dt>{t.name}</dt>
+              <dd>
+                {t.people
+                  .map((ref) => byId.get(ref.id)?.data.name)
+                  .filter(Boolean)
+                  .join(', ')}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    )
+  }
+
+  <section class="section" aria-labelledby="people">
+    <div class="section-head">
+      <h2 id="people">People</h2>
+      <a href="/people/">Whole group</a>
+    </div>
+    <ul class="cards">
+      {
+        members.map((p) => (
+          <PersonCard
+            person={p}
+            supervisors={p.data.role === 'phd' ? supervisorNames(p.data.supervisors) : []}
+          />
+        ))
+      }
+    </ul>
+  </section>
+
+  {
+    recent.length > 0 && (
+      <section class="section" aria-labelledby="papers">
+        <div class="section-head">
+          <h2 id="papers">Recent papers</h2>
+          <a href="/publications/">All publications</a>
+        </div>
+        <PubList pubs={recent} isMember={isMember} showVenue />
+      </section>
+    )
+  }
+
+  <nav class="pager" aria-label="Research areas">
+    {
+      prev ? (
+        <a href={`/research/${prev.id}/`} rel="prev">
+          <span class="meta">Previous area</span>
+          <span class="pager-title">
+            <b>{prev.data.number}</b> {prev.data.title}
+          </span>
+        </a>
+      ) : (
+        <span />
+      )
+    }
+    {
+      next && (
+        <a class="next" href={`/research/${next.id}/`} rel="next">
+          <span class="meta">Next area</span>
+          <span class="pager-title">
+            <b>{next.data.number}</b> {next.data.title}
+          </span>
+        </a>
+      )
+    }
+  </nav>
+</Base>
+
+<style>
+  .prose {
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+
+  .topics {
+    margin: 0;
+  }
+
+  .topic {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: var(--s3);
+    padding: var(--s2) 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .topic:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .topic dt {
+    font-weight: 500;
+  }
+
+  .topic dd {
+    margin: 0;
+    color: var(--navy-soft);
+    font-size: 0.9375rem;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    gap: var(--s5) var(--s4);
+  }
+
+  .pager {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s3);
+    margin-top: var(--s7);
+    padding-top: var(--s3);
+    border-top: 1px solid var(--navy);
+  }
+
+  .pager a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    text-decoration: none;
+  }
+
+  .pager .next {
+    text-align: right;
+    margin-left: auto;
+  }
+
+  .pager-title {
+    font-family: var(--font-slab);
+    font-weight: 700;
+    font-size: 1.25rem;
+  }
+
+  .pager-title b {
+    color: var(--cyan-ink);
+  }
+
+  .pager a:hover .pager-title {
+    text-decoration: underline;
+    text-decoration-color: var(--cyan);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  @media (max-width: 40rem) {
+    .topic {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.25rem;
+    }
+
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--s4) var(--s3);
+    }
+  }
+</style>

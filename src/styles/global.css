@@ -1,0 +1,197 @@
+/* Cyber Security @ TU Delft — global tokens and base styles. */
+
+:root {
+  /* TU Delft cyan: the field colour. Never used for text on white (contrast 2.8:1). */
+  --cyan: #00a6d6;
+  /* Darker cyan for text, numerals and links on white (4.8:1). */
+  --cyan-ink: #007ba3;
+  --cyan-wash: #e5f6fb;
+  /* TU Delft dark blue: all text, including text on the cyan field (5.6:1). */
+  --navy: #0c2340;
+  --navy-soft: #0c2340cc;
+  --navy-muted: #3d4f66;
+  --rule: #0c234024;
+  --paper: #ffffff;
+
+  --font-slab: 'Roboto Slab Variable', 'Roboto Slab', Georgia, serif;
+  --font-text: 'Roboto Variable', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* One spacing rhythm: 8px module. */
+  --s1: 0.5rem;
+  --s2: 1rem;
+  --s3: 1.5rem;
+  --s4: 2rem;
+  --s5: 3rem;
+  --s6: 4rem;
+  --s7: 6rem;
+
+  --measure: 68ch;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: light;
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-color: var(--cyan) transparent;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--navy);
+  font-family: var(--font-text);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--cyan);
+  color: var(--navy);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-slab);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
+  border-radius: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Running text in the main column. */
+.prose {
+  max-width: var(--measure);
+}
+
+.prose > * + * {
+  margin-top: var(--s2);
+}
+
+.prose h2 {
+  font-size: 1.5rem;
+  margin-top: var(--s5);
+}
+
+.prose h3 {
+  font-size: 1.25rem;
+  margin-top: var(--s4);
+}
+
+.prose a {
+  color: var(--cyan-ink);
+}
+
+.prose ul {
+  padding-left: 1.2em;
+}
+
+.prose li + li {
+  margin-top: var(--s1);
+}
+
+/* Section heading inside the main column: slab, with a hairline above. */
+.section {
+  margin-top: var(--s7);
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s2);
+  padding-top: var(--s2);
+  border-top: 1px solid var(--navy);
+  margin-bottom: var(--s4);
+}
+
+.section-head h2 {
+  font-size: 1.625rem;
+}
+
+.section-head a {
+  font-size: 0.9375rem;
+  color: var(--cyan-ink);
+  white-space: nowrap;
+}
+
+/* Small label text: area tags, metadata. */
+.meta {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--navy-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

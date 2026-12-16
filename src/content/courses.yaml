@@ -1,0 +1,41 @@
+# Courses taught by the group, from the TU Delft study guide (MSc Computer Science).
+# Each entry needs a unique id. "lecturers" refer to file names in src/content/people.
+# Check codes and lecturers against https://studyguide.tudelft.nl each academic year.
+- id: cs4520
+  code: CS4520
+  title: Security and Cryptography
+  level: MSc
+  quarter: Q2
+  areas: [cryptography]
+  thesisPrep: true
+- id: cs4150
+  code: CS4150
+  title: Systems Security
+  level: MSc
+  quarter: Q2
+  areas: [systems]
+  lecturers: [george-smaragdakis, alexios-voulimeneas]
+  thesisPrep: true
+- id: cs4380
+  code: CS4380
+  title: Privacy Enhancing Technologies
+  level: MSc
+  quarter: Q3
+  areas: [cryptography]
+  lecturers: [lilika-markatou]
+  thesisPrep: true
+- id: cs4430
+  code: CS4430
+  title: Network Security
+  level: MSc
+  quarter: Q4
+  areas: [network]
+  lecturers: [harm-griffioen, george-smaragdakis]
+  thesisPrep: true
+- id: cs4710
+  code: CS4710
+  title: "Research in Cyber Security: Hacking Lab"
+  level: MSc
+  quarter: Q4
+  areas: [network, systems]
+  lecturers: [harm-griffioen, george-smaragdakis, giovane-moura]

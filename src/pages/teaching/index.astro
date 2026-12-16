@@ -1,0 +1,207 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getAreas, getPeople, personHref } from '../../lib/data';
+
+const quarterOrder = (q?: string) => (q ? Number(q.replace(/\D/g, '')) || 9 : 9);
+const courses = (await getCollection('courses')).sort(
+  (a, b) => quarterOrder(a.data.quarter) - quarterOrder(b.data.quarter) || a.data.code.localeCompare(b.data.code),
+);
+const areas = await getAreas();
+const areaNum = new Map(areas.map((a) => [a.id, a.data.number]));
+const people = await getPeople();
+const byId = new Map(people.map((p) => [p.id, p]));
+const faculty = people.filter((p) => p.data.role === 'faculty');
+const prep = courses.filter((c) => c.data.thesisPrep);
+const themeUrl = 'https://www.tudelft.nl/en/education/programmes/masters/cs/msc-computer-science/programme/themes/cyber-security';
+---
+
+<Base
+  title="Teaching"
+  heading="Teaching"
+  intro="We teach the Cyber Security theme of the TU Delft MSc Computer Science and supervise MSc theses in all three research areas."
+>
+  <section class="prose" aria-labelledby="theme">
+    <h2 id="theme" class="visually-hidden">Cyber Security theme</h2>
+    <p>
+      Students in the MSc Computer Science choose two themes of three 5 EC courses each, taken in the second, third and
+      fourth quarter of the first year. The <a href={themeUrl}>Cyber Security theme</a> is taught by our group: Systems
+      Security, Privacy Enhancing Technologies and Network Security. Security and Cryptography is one of the programme's
+      core courses, and in the Hacking Lab teams of two to four students reproduce and extend published security research.
+    </p>
+  </section>
+
+  <section class="section" aria-labelledby="courses">
+    <div class="section-head">
+      <h2 id="courses">Courses</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Code</th>
+            <th scope="col">Course</th>
+            <th scope="col">Quarter</th>
+            <th scope="col">Taught by</th>
+            <th scope="col">Area</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            courses.map((c) => (
+              <tr>
+                <td class="code">{c.data.code}</td>
+                <td>{c.data.url ? <a href={c.data.url}>{c.data.title}</a> : c.data.title}</td>
+                <td>{c.data.quarter ?? ''}</td>
+                <td class="who">
+                  {c.data.lecturers.length ? (
+                    c.data.lecturers
+                      .map((l) => byId.get(l.id)?.data.name)
+                      .filter(Boolean)
+                      .join(', ')
+                  ) : (
+                    <span class="meta">See study guide</span>
+                  )}
+                </td>
+                <td class="areas">
+                  {c.data.areas.length ? (
+                    [...c.data.areas]
+                      .sort((x, y) => (areaNum.get(x) ?? 0) - (areaNum.get(y) ?? 0))
+                      .map((a) => (
+                        <span class="area-num" title={areas.find((x) => x.id === a)?.data.title}>
+                          <span class="visually-hidden">{areas.find((x) => x.id === a)?.data.title}</span>
+                          <span aria-hidden="true">{areaNum.get(a)}</span>
+                        </span>
+                      ))
+                  ) : (
+                    <span class="meta">All</span>
+                  )}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="meta legend">
+      Areas: {areas.map((a, i) => <>{i > 0 && ', '}<b>{a.data.number}</b> {a.data.title}</>)}. All courses are MSc
+      level, 5 EC. Details and schedules are in the <a href="https://studyguide.tudelft.nl/">TU Delft study guide</a>.
+    </p>
+  </section>
+
+  <section class="section prose" aria-labelledby="thesis">
+    <h2 id="thesis">MSc thesis in the group</h2>
+    <p>
+      We supervise MSc theses on network security, system security and cryptography. Before you start, take at least two
+      of these courses:
+    </p>
+    <ul>
+      {prep.map((c) => <li>{c.data.code} {c.data.title}</li>)}
+    </ul>
+    <p>The Hacking Lab is the best preparation for research work with us.</p>
+    <p>
+      To find a topic, read the research areas and contact the faculty member whose work is closest to your interest.
+      Say which courses you took and what you would like to work on.
+    </p>
+    <ul class="contacts">
+      {
+        faculty
+          .filter((p) => p.data.email)
+          .map((p) => (
+            <li>
+              <a href={personHref(p)}>{p.data.name}</a>
+              <span class="meta">
+                {' '}
+                ·{' '}
+                {p.data.areas.length
+                  ? p.data.areas.map((a) => areas.find((x) => x.id === a)?.data.title).join(', ')
+                  : 'Across areas'}{' '}
+                · <a href={`mailto:${p.data.email}`}>{p.data.email}</a>
+              </span>
+            </li>
+          ))
+      }
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .table-wrap {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  th {
+    text-align: left;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--navy-muted);
+    padding: 0 var(--s2) var(--s1) 0;
+    border-bottom: 1px solid var(--navy);
+  }
+
+  td {
+    padding: 0.7rem var(--s2) 0.7rem 0;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: baseline;
+  }
+
+  .code {
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .who {
+    font-size: 0.9375rem;
+    color: var(--navy-soft);
+  }
+
+  .legend a {
+    color: var(--cyan-ink);
+  }
+
+  td a {
+    color: var(--cyan-ink);
+  }
+
+  .area-num {
+    font-family: var(--font-slab);
+    font-weight: 700;
+    color: var(--cyan-ink);
+    margin-right: 0.5rem;
+  }
+
+  .legend {
+    margin-top: var(--s2);
+  }
+
+  .legend b {
+    font-family: var(--font-slab);
+    color: var(--cyan-ink);
+  }
+
+  .contacts {
+    list-style: none;
+    padding: 0 !important;
+  }
+
+  .contacts > li {
+    padding: 0.5rem 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .contacts > li > a {
+    font-weight: 500;
+    color: var(--navy);
+  }
+
+  .contacts .meta a {
+    color: var(--cyan-ink);
+  }
+</style>

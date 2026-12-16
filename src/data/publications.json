@@ -1,0 +1,2131 @@
+{
+  "generatedAt": "2026-12-16T16:19:52.206Z",
+  "since": 2018,
+  "publications": [
+    {
+      "id": "10.1016/j.cose.2026.105176",
+      "title": "A data-driven analysis of infostealer malware victims",
+      "year": 2027,
+      "venue": "Computers & Security",
+      "venueFull": "Computers & Security",
+      "tier": 3,
+      "authors": [
+        "Arttu Paju",
+        "Juha Nurmi",
+        "David Arroyo",
+        "Sergio Chica",
+        "Fran Casino",
+        "Mikko Niemelä",
+        "Juuso Itkonen",
+        "Joel D. Scanlan",
+        "Constantinos Patsakis",
+        "Georgios Smaragdakis"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1016/j.cose.2026.105176",
+      "url": "https://doi.org/10.1016/j.cose.2026.105176"
+    },
+    {
+      "id": "10.1145/3811817",
+      "title": "A Policy-Based Conjunctive Scheme for Digital Forgetting of Co-Owned Data",
+      "year": 2026,
+      "venue": "ACM TOPS",
+      "venueFull": "ACM Transactions on Privacy and Security",
+      "tier": 3,
+      "authors": [
+        "Marwan Adnan Darwish",
+        "Evangelia Anna Markatou",
+        "Georgios Smaragdakis"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3811817",
+      "url": "https://doi.org/10.1145/3811817"
+    },
+    {
+      "id": "10.1145/3856960",
+      "title": "BigTime - Characterizing Large Time Service Providers",
+      "year": 2026,
+      "venue": "CoNEXT",
+      "venueFull": "Proceedings of the ACM on Networking",
+      "tier": 2,
+      "authors": [
+        "Pascal Huppert",
+        "Giovane C. M. Moura",
+        "Marco Davids",
+        "Pieter-Tjerk de Boer",
+        "Ralph Holz",
+        "Rein Fernhout",
+        "Georgios Smaragdakis",
+        "Cristian Hesselman"
+      ],
+      "members": [
+        "george-smaragdakis",
+        "giovane-moura"
+      ],
+      "doi": "10.1145/3856960",
+      "url": "https://doi.org/10.1145/3856960"
+    },
+    {
+      "id": "10.1145/3830454.3846638",
+      "title": "Botnet Boasting: Investigating DDoS Power Proofs",
+      "year": 2026,
+      "venue": "ACM CCS",
+      "venueFull": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "tier": 1,
+      "authors": [
+        "Maarten Weyns",
+        "Georgios Smaragdakis",
+        "Harm J. Griffioen"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3830454.3846638",
+      "url": "https://doi.org/10.1145/3830454.3846638"
+    },
+    {
+      "id": "10.1145/3822163.3827935",
+      "title": "Detecting IPv4 Subnets in the Wild",
+      "year": 2026,
+      "venue": "Applied Networking Research Workshop",
+      "venueFull": "Applied Networking Research Workshop (ANRW)",
+      "tier": 5,
+      "authors": [
+        "Taha Albakour",
+        "Fariba Osali",
+        "Max Franke",
+        "Georgios Smaragdakis"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3822163.3827935",
+      "url": "https://doi.org/10.1145/3822163.3827935"
+    },
+    {
+      "id": "10.1145/3777912.3839802",
+      "title": "Investigating Next.js React2Shell Exploitation",
+      "year": 2026,
+      "venue": "IMC",
+      "venueFull": "ACM Internet Measurement Conference (IMC)",
+      "tier": 2,
+      "authors": [
+        "Martin Mladenov",
+        "Max van der Horst",
+        "Alexandru Hossu",
+        "Rok Štular",
+        "Harm J. Griffioen",
+        "Georgios Smaragdakis"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3777912.3839802",
+      "url": "https://doi.org/10.1145/3777912.3839802"
+    },
+    {
+      "id": "10.1145/3830454.3846651",
+      "title": "Keys on Doormats: Exposed API Credentials on the Web",
+      "year": 2026,
+      "venue": "ACM CCS",
+      "venueFull": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "tier": 1,
+      "authors": [
+        "Nurullah Demir",
+        "Yash Vekaria",
+        "Georgios Smaragdakis",
+        "Zakir Durumeric"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3830454.3846651",
+      "url": "https://doi.org/10.1145/3830454.3846651"
+    },
+    {
+      "id": "maltree-tracing-malware-evolution-using-embeddings-at-scale",
+      "title": "MalTree: Tracing Malware Evolution Using Embeddings at Scale",
+      "year": 2026,
+      "venue": "ICML",
+      "venueFull": "Proceedings of the 43 rd International Conference on Machine Learning, Seoul, South Korea. PMLR 306",
+      "tier": 4,
+      "authors": [],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "url": "https://research.tudelft.nl/en/publications/e6660938-0ae7-47f4-88dd-37c230b2e40f"
+    },
+    {
+      "id": "10.1145/3803525.3804984",
+      "title": "The Last of the Apaches: Investigating the State of Internet-facing End-of-Life Software",
+      "year": 2026,
+      "venue": "EuroSec",
+      "venueFull": "European Workshop on System Security",
+      "tier": 3,
+      "authors": [
+        "Ioannis Arakas",
+        "Panagiotis Pallis",
+        "Evangelos P. Markatos",
+        "Georgios Smaragdakis"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3803525.3804984",
+      "url": "https://doi.org/10.1145/3803525.3804984"
+    },
+    {
+      "id": "10.1145/3777912.3839810",
+      "title": "Understanding Different Perspectives: Analyzing UDP Scanning Through Reactive Telescopes",
+      "year": 2026,
+      "venue": "IMC",
+      "venueFull": "ACM Internet Measurement Conference (IMC)",
+      "tier": 2,
+      "authors": [
+        "Dario Ferrero",
+        "Andrea Sordello",
+        "Harm J. Griffioen",
+        "Idílio Drago",
+        "Georgios Smaragdakis",
+        "Marco Mellia"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3777912.3839810",
+      "url": "https://doi.org/10.1145/3777912.3839810"
+    },
+    {
+      "id": "10.1109/eurosp63326.2025.00017",
+      "title": "All that Glitters is not Gold: Uncovering Exposed Industrial Control Systems and Honeypots in the Wild",
+      "year": 2025,
+      "venue": "IEEE EuroS&P",
+      "venueFull": "IEEE European Symposium on Security and Privacy",
+      "tier": 3,
+      "authors": [
+        "Martin Mladenov",
+        "László Erdődi",
+        "Georgios Smaragdakis"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1109/eurosp63326.2025.00017",
+      "url": "https://doi.org/10.1109/eurosp63326.2025.00017"
+    },
+    {
+      "id": "10.1145/3730567.3764475",
+      "title": "Attacks Come to Those Who Wait: Long-Term Observations in an SSH Honeynet",
+      "year": 2025,
+      "venue": "IMC",
+      "venueFull": "ACM Internet Measurement Conference (IMC)",
+      "tier": 2,
+      "authors": [
+        "Cristian Munteanu",
+        "Yogesh Bhargav Suriyanarayanan",
+        "Georgios Smaragdakis",
+        "Anja Feldmann",
+        "Tobias Fiebig"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3730567.3764475",
+      "url": "https://doi.org/10.1145/3730567.3764475"
+    },
+    {
+      "id": "10.1109/icbc64466.2025.11114529",
+      "title": "Bitcoin Battle: Burning Bitcoin for Geopolitical Fun and Profit",
+      "year": 2025,
+      "venue": "IEEE International Conference on Blockchain and Cryptocurrency Icbc 2025",
+      "venueFull": "2025 IEEE International Conference on Blockchain and Cryptocurrency Icbc 2025",
+      "tier": 5,
+      "authors": [],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1109/icbc64466.2025.11114529",
+      "url": "https://doi.org/10.1109/icbc64466.2025.11114529"
+    },
+    {
+      "id": "10.1145/3707640.3731929",
+      "title": "Can't LLMs do that? Supporting Third-Party Audits under the DSA: Exploring Large Language Models for Systemic Risk Evaluation of the Digital Services Act in an Interdisciplinary Setting",
+      "year": 2025,
+      "venue": "Annual Symposium on Human-Computer Interaction for Work",
+      "venueFull": "Annual Symposium on Human-Computer Interaction for Work (CHIWORK)",
+      "tier": 5,
+      "authors": [
+        "Marie-Therese Sekwenz",
+        "Rita Gsenger",
+        "Volker Stocker",
+        "Esther Görnemann",
+        "Dinara Talypova",
+        "Simon Edward Parkin",
+        "Lea Greminger",
+        "Georgios Smaragdakis"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3707640.3731929",
+      "url": "https://doi.org/10.1145/3707640.3731929"
+    },
+    {
+      "id": "catch-22-uncovering-compromised-hosts-using-ssh-public-keys",
+      "title": "Catch-22: Uncovering Compromised Hosts using SSH Public Keys",
+      "year": 2025,
+      "venue": "USENIX Security",
+      "venueFull": "Proceedings of the 34th Usenix Security Symposium",
+      "tier": 1,
+      "authors": [],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "url": "http://www.scopus.com/inward/record.url?eid=2-s2.0-105021383133&partnerID=MN8TOARS"
+    },
+    {
+      "id": "10.1145/3721462.3770772",
+      "title": "Clair Obscur: The Light and Shadow of System Call Interposition – From Pitfalls to Solutions with K23",
+      "year": 2025,
+      "venue": "International Middleware Conference",
+      "venueFull": "International Middleware Conference",
+      "tier": 5,
+      "authors": [
+        "Jesús María Gómez Moreno",
+        "Vissarion Moutafis",
+        "Antreas Dionysiou",
+        "Fernando A. Kuipers",
+        "Georgios Smaragdakis",
+        "Bart Coppens",
+        "Alexios Voulimeneas"
+      ],
+      "members": [
+        "alexios-voulimeneas",
+        "antreas-dionysiou",
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3721462.3770772",
+      "url": "https://doi.org/10.1145/3721462.3770772"
+    },
+    {
+      "id": "10.1145/3714393.3726506",
+      "title": "Coding Malware in Fancy Programming Languages for Fun and Profit",
+      "year": 2025,
+      "venue": "ACM Conference on Data and Application Security and Privacy",
+      "venueFull": "ACM Conference on Data and Application Security and Privacy (CODASPY)",
+      "tier": 5,
+      "authors": [
+        "Theodoros Apostolopoulos",
+        "Vasilios Koutsokostas",
+        "Nikolaos Totosis",
+        "Constantinos Patsakis",
+        "Georgios Smaragdakis"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3714393.3726506",
+      "url": "https://doi.org/10.1145/3714393.3726506"
+    },
+    {
+      "id": "10.1145/3730567.3764481",
+      "title": "Decoy Databases: Analyzing Attacks on Public Facing Databases",
+      "year": 2025,
+      "venue": "IMC",
+      "venueFull": "ACM Internet Measurement Conference (IMC)",
+      "tier": 2,
+      "authors": [
+        "Yuqian Song",
+        "Georgios Smaragdakis",
+        "Harm J. Griffioen"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3730567.3764481",
+      "url": "https://doi.org/10.1145/3730567.3764481"
+    },
+    {
+      "id": "10.1109/eurosp63326.2025.00064",
+      "title": "Divide and Conquer: Introducing Partial Multi-Variant Execution",
+      "year": 2025,
+      "venue": "IEEE EuroS&P",
+      "venueFull": "IEEE European Symposium on Security and Privacy",
+      "tier": 3,
+      "authors": [
+        "Jonas Vinck",
+        "Adriaan Jacobs",
+        "Alexios Voulimeneas",
+        "Stijn Volckaert"
+      ],
+      "members": [
+        "alexios-voulimeneas"
+      ],
+      "doi": "10.1109/eurosp63326.2025.00064",
+      "url": "https://doi.org/10.1109/eurosp63326.2025.00064"
+    },
+    {
+      "id": "10.1109/eurosp63326.2025.00048",
+      "title": "Endless Subscriptions: Open RAN is Open to RIC E2 Subscription Denial of Service Attacks",
+      "year": 2025,
+      "venue": "IEEE EuroS&P",
+      "venueFull": "IEEE European Symposium on Security and Privacy",
+      "tier": 3,
+      "authors": [
+        "Felix Klement",
+        "Alessandro Brighente",
+        "Anup Kiran Bhattacharjee",
+        "Stefano Cecconello",
+        "Fernando A. Kuipers",
+        "Georgios Smaragdakis",
+        "Mauro Conti",
+        "Stefan Katzenbeisser"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1109/eurosp63326.2025.00048",
+      "url": "https://doi.org/10.1109/eurosp63326.2025.00048"
+    },
+    {
+      "id": "eurosys-2025",
+      "title": "EuroSys 2025",
+      "year": 2025,
+      "venue": "EuroSys",
+      "venueFull": "Eurosys 2025 Proceedings of the 2025 20th European Conference on Computer Systems",
+      "tier": 4,
+      "authors": [],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "url": "http://www.scopus.com/inward/record.url?eid=2-s2.0-105002230363&partnerID=MN8TOARS"
+    },
+    {
+      "id": "10.1145/3730567.3764498",
+      "title": "Have you SYN What I See? Analyzing TCP SYN Payloads in the Wild",
+      "year": 2025,
+      "venue": "IMC",
+      "venueFull": "ACM Internet Measurement Conference (IMC)",
+      "tier": 2,
+      "authors": [
+        "Dario Ferrero",
+        "Enrico Bassetti",
+        "Harm J. Griffioen",
+        "Georgios Smaragdakis"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3730567.3764498",
+      "url": "https://doi.org/10.1145/3730567.3764498"
+    },
+    {
+      "id": "10.14722/ndss.2025.241061",
+      "title": "LADDER: Multi-Objective Backdoor Attack via Evolutionary Algorithm",
+      "year": 2025,
+      "venue": "NDSS",
+      "venueFull": "Network and Distributed System Security Symposium",
+      "tier": 1,
+      "authors": [
+        "Dazhuang Liu",
+        "Yanqi Qiao",
+        "Rui Wang",
+        "Kaitai Liang",
+        "Georgios Smaragdakis"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.14722/ndss.2025.241061",
+      "url": "https://doi.org/10.14722/ndss.2025.241061"
+    },
+    {
+      "id": "10.1145/3722041.3723104",
+      "title": "Provable Co-Owned Data Deletion with Zero-Residuals and Verifiability in Multi-Cloud Environment",
+      "year": 2025,
+      "venue": "EuroSec",
+      "venueFull": "European Workshop on System Security",
+      "tier": 3,
+      "authors": [
+        "Marwan Adnan Darwish",
+        "Evangelia Anna Markatou",
+        "Georgios Smaragdakis"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3722041.3723104",
+      "url": "https://doi.org/10.1145/3722041.3723104"
+    },
+    {
+      "id": "10.1109/raid67961.2025.00056",
+      "title": "Revealing Informed Scanners by Colocating Reactive and Passive Telescopes",
+      "year": 2025,
+      "venue": "RAID",
+      "venueFull": "International Symposium on Research in Attacks, Intrusions and Defenses (RAID)",
+      "tier": 3,
+      "authors": [
+        "Dario Ferrero",
+        "Georgios Smaragdakis",
+        "Harm J. Griffioen"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1109/raid67961.2025.00056",
+      "url": "https://doi.org/10.1109/raid67961.2025.00056"
+    },
+    {
+      "id": "trust-but-verify-an-assessment-of-vulnerability-tagging-services",
+      "title": "Trust but Verify: An Assessment of Vulnerability Tagging Services",
+      "year": 2025,
+      "venue": "USENIX Security",
+      "venueFull": "Proceedings of the 34th Usenix Security Symposium",
+      "tier": 1,
+      "authors": [],
+      "members": [
+        "george-smaragdakis",
+        "harm-griffioen"
+      ],
+      "url": "http://www.scopus.com/inward/record.url?eid=2-s2.0-105021307726&partnerID=MN8TOARS"
+    },
+    {
+      "id": "10.1109/tdsc.2025.3594630",
+      "title": "Your PIN is Mine: Uncovering Users’ PINs at Point of Sale Machines",
+      "year": 2025,
+      "venue": "IEEE TDSC",
+      "venueFull": "IEEE Transactions on Dependable and Secure Computing",
+      "tier": 3,
+      "authors": [
+        "Stefano Cecconello",
+        "Matteo Cardaioli",
+        "Luca Pasa",
+        "Stjepan Picek",
+        "Georgios Smaragdakis"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1109/tdsc.2025.3594630",
+      "url": "https://doi.org/10.1109/tdsc.2025.3594630"
+    },
+    {
+      "id": "10.1145/3658644.3690192",
+      "title": "Characterizing and Mitigating Phishing Attacks at ccTLD Scale",
+      "year": 2024,
+      "venue": "ACM CCS",
+      "venueFull": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "tier": 1,
+      "authors": [
+        "Giovane C. M. Moura",
+        "Thomas Daniels",
+        "Maarten Bosteels",
+        "Sebastian Castro",
+        "Moritz Müller",
+        "Thymen Wabeke",
+        "Thijs van den Hout",
+        "Maciej Korczyński",
+        "Georgios Smaragdakis"
+      ],
+      "members": [
+        "george-smaragdakis",
+        "giovane-moura"
+      ],
+      "doi": "10.1145/3658644.3690192",
+      "url": "https://doi.org/10.1145/3658644.3690192"
+    },
+    {
+      "id": "10.1145/3673660.3655051",
+      "title": "Deep Dive into NTP Pool's Popularity and Mapping",
+      "year": 2024,
+      "venue": "SIGMETRICS",
+      "venueFull": "ACM SIGMETRICS Performance Evaluation Review",
+      "tier": 2,
+      "authors": [
+        "Giovane C. M. Moura",
+        "Marco Davids",
+        "Caspar Schutijser",
+        "Cristian Hesselman",
+        "John Heidemann",
+        "Georgios Smaragdakis"
+      ],
+      "members": [
+        "george-smaragdakis",
+        "giovane-moura"
+      ],
+      "doi": "10.1145/3673660.3655051",
+      "url": "https://doi.org/10.1145/3673660.3655051"
+    },
+    {
+      "id": "10.1145/3605098.3635904",
+      "title": "Disjunctive Multi-Level Digital Forgetting Scheme",
+      "year": 2024,
+      "venue": "ACM Symposium on Applied Computing",
+      "venueFull": "ACM Symposium on Applied Computing",
+      "tier": 5,
+      "authors": [
+        "Marwan Adnan Darwish",
+        "Georgios Smaragdakis"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3605098.3635904",
+      "url": "https://doi.org/10.1145/3605098.3635904"
+    },
+    {
+      "id": "10.1007/978-3-031-51476-0_5",
+      "title": "Fingerprinting of Cellular Infrastructure Based on Broadcast Information",
+      "year": 2024,
+      "venue": "Lecture notes in computer science",
+      "venueFull": "Lecture notes in computer science",
+      "tier": 5,
+      "authors": [
+        "Anup Kiran Bhattacharjee",
+        "Stefano Cecconello",
+        "Fernando A. Kuipers",
+        "Georgios Smaragdakis"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1007/978-3-031-51476-0_5",
+      "url": "https://doi.org/10.1007/978-3-031-51476-0_5"
+    },
+    {
+      "id": "10.1145/3646547.3688409",
+      "title": "Have you SYN me? Characterizing Ten Years of Internet Scanning",
+      "year": 2024,
+      "venue": "IMC",
+      "venueFull": "ACM Internet Measurement Conference (IMC)",
+      "tier": 2,
+      "authors": [
+        "Harm J. Griffioen",
+        "Georgios Koursiounis",
+        "Georgios Smaragdakis",
+        "Christian Doerr"
+      ],
+      "members": [
+        "george-smaragdakis",
+        "harm-griffioen"
+      ],
+      "doi": "10.1145/3646547.3688409",
+      "url": "https://doi.org/10.1145/3646547.3688409"
+    },
+    {
+      "id": "10.23919/tma62044.2024.10559142",
+      "title": "How Russia's Invasion of Ukraine Impacted the Internet Peering of the Conflicted Countries",
+      "year": 2024,
+      "venue": "TMA",
+      "venueFull": "Network Traffic Measurement and Analysis Conference (TMA)",
+      "tier": 2,
+      "authors": [
+        "Antonios Chatzivasileiou",
+        "Alexandros Kornilakis",
+        "Katerina Lionta",
+        "Georgios Nomikos",
+        "Xenofontas A. Dimitropoulos",
+        "Georgios Smaragdakis"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.23919/tma62044.2024.10559142",
+      "url": "https://doi.org/10.23919/tma62044.2024.10559142"
+    },
+    {
+      "id": "10.23919/3s60530.2024.10592292",
+      "title": "Orbital Shield",
+      "year": 2024,
+      "venue": "Security for Space Systems",
+      "venueFull": "2024 Security for Space Systems, 3S 2024 - Conference Proceedings",
+      "tier": 5,
+      "authors": [
+        "Nikita Singh Yadav",
+        "Franziska Vollmer",
+        "Ahmad‐Reza Sadeghi",
+        "Georgios Smaragdakis",
+        "Alexios Voulimeneas"
+      ],
+      "members": [
+        "alexios-voulimeneas",
+        "george-smaragdakis"
+      ],
+      "doi": "10.23919/3s60530.2024.10592292",
+      "url": "https://doi.org/10.23919/3s60530.2024.10592292"
+    },
+    {
+      "id": "10.1145/3646547.3689659",
+      "title": "Poster: The State of Malware Loaders",
+      "year": 2024,
+      "venue": "IMC",
+      "venueFull": "ACM Internet Measurement Conference (IMC)",
+      "tier": 2,
+      "authors": [
+        "Cristian Munteanu",
+        "Georgios Smaragdakis",
+        "Anja Feldmann"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3646547.3689659",
+      "url": "https://doi.org/10.1145/3646547.3689659"
+    },
+    {
+      "id": "10.1109/dsn58291.2024.00030",
+      "title": "System Call Interposition Without Compromise",
+      "year": 2024,
+      "venue": "IEEE/IFIP DSN",
+      "venueFull": "International Conference on Dependable Systems & Networks/Proceedings",
+      "tier": 4,
+      "authors": [
+        "Adriaan Jacobs",
+        "Merve Gülmez",
+        "Alicia Andries",
+        "Stijn Volckaert",
+        "Alexios Voulimeneas"
+      ],
+      "members": [
+        "alexios-voulimeneas"
+      ],
+      "doi": "10.1109/dsn58291.2024.00030",
+      "url": "https://doi.org/10.1109/dsn58291.2024.00030"
+    },
+    {
+      "id": "10.1109/msec.2024.3407648",
+      "title": "The Astonishing Evolution of Probabilistic Memory Safety From Basic Heap-Data Attack Detection Toward Fully Survivable Multivariant Execution",
+      "year": 2024,
+      "venue": "IEEE Security & Privacy Magazine",
+      "venueFull": "IEEE Security & Privacy",
+      "tier": 3,
+      "authors": [
+        "A. Rosti",
+        "Alexios Voulimeneas",
+        "Michael Franz"
+      ],
+      "members": [
+        "alexios-voulimeneas"
+      ],
+      "doi": "10.1109/msec.2024.3407648",
+      "url": "https://doi.org/10.1109/msec.2024.3407648"
+    },
+    {
+      "id": "10.1016/j.comnet.2024.110234",
+      "title": "Tracking submarine cables in the wild",
+      "year": 2024,
+      "venue": "Computer Networks",
+      "venueFull": "Computer Networks",
+      "tier": 5,
+      "authors": [
+        "Ioana Livadariu",
+        "Ahmed Mustafa Elmokashfi",
+        "Georgios Smaragdakis"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1016/j.comnet.2024.110234",
+      "url": "https://doi.org/10.1016/j.comnet.2024.110234"
+    },
+    {
+      "id": "10.1145/3642974.3652281",
+      "title": "Validating Memory Safety in Rust Binaries",
+      "year": 2024,
+      "venue": "EuroSec",
+      "venueFull": "European Workshop on System Security",
+      "tier": 3,
+      "authors": [
+        "Antonis Louka",
+        "Antreas Dionysiou",
+        "Elias Athanasopoulos"
+      ],
+      "members": [
+        "antreas-dionysiou"
+      ],
+      "doi": "10.1145/3642974.3652281",
+      "url": "https://doi.org/10.1145/3642974.3652281"
+    },
+    {
+      "id": "10.1145/3582489",
+      "title": "A Tale of Two Markets: Investigating the Ransomware Payments Economy",
+      "year": 2023,
+      "venue": "Communications of the ACM",
+      "venueFull": "Communications of the ACM",
+      "tier": 5,
+      "authors": [
+        "Kris Oosthoek",
+        "Jack Cable",
+        "Georgios Smaragdakis"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3582489",
+      "url": "https://doi.org/10.1145/3582489"
+    },
+    {
+      "id": "10.56553/popets-2023-0106",
+      "title": "Attacks on Encrypted Response-Hiding Range Search Schemes in Multiple Dimensions",
+      "year": 2023,
+      "venue": "PoPETs",
+      "venueFull": "Proceedings on Privacy Enhancing Technologies",
+      "tier": 3,
+      "authors": [
+        "Evangelia Anna Markatou",
+        "Francesca Falzon",
+        "Zachary Espiritu",
+        "Roberto Tamassia"
+      ],
+      "members": [
+        "lilika-markatou"
+      ],
+      "doi": "10.56553/popets-2023-0106",
+      "url": "https://doi.org/10.56553/popets-2023-0106"
+    },
+    {
+      "id": "could-you-clean-up-the-internet-with-a-pit-of-tar-investigating-tarpit-feasibili",
+      "title": "Could you clean up the Internet with a Pit of Tar? Investigating tarpit feasibility on Internet worms",
+      "year": 2023,
+      "venue": "IEEE S&P",
+      "venueFull": "2023 IEEE Symposium on Security and Privacy (SP)",
+      "tier": 1,
+      "authors": [],
+      "members": [
+        "harm-griffioen"
+      ]
+    },
+    {
+      "id": "10.1108/978-1-80262-049-820231002",
+      "title": "COVID-19 and the Internet: Lessons Learned",
+      "year": 2023,
+      "venue": "Emerald Group Publishing Limited eBooks",
+      "venueFull": "Emerald Group Publishing Limited eBooks",
+      "tier": 5,
+      "authors": [
+        "Volker Stocker",
+        "William H Lehr",
+        "Georgios Smaragdakis"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1108/978-1-80262-049-820231002",
+      "url": "https://doi.org/10.1108/978-1-80262-049-820231002"
+    },
+    {
+      "id": "10.1145/3606464.3606487",
+      "title": "Enabling Multi-hop ISP-Hypergiant Collaboration",
+      "year": 2023,
+      "venue": "Applied Networking Research Workshop",
+      "venueFull": "Applied Networking Research Workshop (ANRW)",
+      "tier": 5,
+      "authors": [
+        "Cristian Munteanu",
+        "Oliver Gasser",
+        "Ingmar Poese",
+        "Georgios Smaragdakis",
+        "Anja Feldmann"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3606464.3606487",
+      "url": "https://doi.org/10.1145/3606464.3606487"
+    },
+    {
+      "id": "exploring-model-inversion-attacks-in-the-black-box-setting",
+      "title": "Exploring model inversion attacks in the black-box setting",
+      "year": 2023,
+      "venue": "PoPETs",
+      "venueFull": "Proceedings on Privacy Enhancing Technologies",
+      "tier": 3,
+      "authors": [],
+      "members": [
+        "antreas-dionysiou"
+      ]
+    },
+    {
+      "id": "10.1145/3618257.3624826",
+      "title": "Fifteen Months in the Life of a Honeyfarm",
+      "year": 2023,
+      "venue": "IMC",
+      "venueFull": "ACM Internet Measurement Conference (IMC)",
+      "tier": 2,
+      "authors": [
+        "Cristian Munteanu",
+        "Said Jawad Saidi",
+        "Oliver Gasser",
+        "Georgios Smaragdakis",
+        "Anja Feldmann"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3618257.3624826",
+      "url": "https://doi.org/10.1145/3618257.3624826"
+    },
+    {
+      "id": "10.1145/3618257.3624831",
+      "title": "How to Operate a Meta-Telescope in your Spare Time",
+      "year": 2023,
+      "venue": "IMC",
+      "venueFull": "ACM Internet Measurement Conference (IMC)",
+      "tier": 2,
+      "authors": [
+        "Daniel Wagner",
+        "Sahil Ashish Ranadive",
+        "Harm J. Griffioen",
+        "Michalis Kallitsis",
+        "Alberto Dainotti",
+        "Georgios Smaragdakis",
+        "Anja Feldmann"
+      ],
+      "members": [
+        "george-smaragdakis",
+        "harm-griffioen"
+      ],
+      "doi": "10.1145/3618257.3624831",
+      "url": "https://doi.org/10.1145/3618257.3624831"
+    },
+    {
+      "id": "10.1145/3618257.3624813",
+      "title": "Illuminating Router Vendor Diversity Within Providers and Along Network Paths",
+      "year": 2023,
+      "venue": "IMC",
+      "venueFull": "ACM Internet Measurement Conference (IMC)",
+      "tier": 2,
+      "authors": [
+        "Taha Albakour",
+        "Oliver Gasser",
+        "Robert Beverly",
+        "Georgios Smaragdakis"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3618257.3624813",
+      "url": "https://doi.org/10.1145/3618257.3624813"
+    },
+    {
+      "id": "10.23919/tma58422.2023.10198987",
+      "title": "Longitudinal Analysis of Inter-City Network Delays",
+      "year": 2023,
+      "venue": "TMA",
+      "venueFull": "Network Traffic Measurement and Analysis Conference (TMA)",
+      "tier": 2,
+      "authors": [
+        "Selim Ozcan",
+        "Ioana Livadariu",
+        "Georgios Smaragdakis",
+        "Carsten Griwodz"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.23919/tma58422.2023.10198987",
+      "url": "https://doi.org/10.23919/tma58422.2023.10198987"
+    },
+    {
+      "id": "10.1145/3630047.3630199",
+      "title": "Per Priority Data Rate Measurement in Data Plane",
+      "year": 2023,
+      "venue": "European P4 Workshop",
+      "venueFull": "PROCEEDINGS OF THE 6TH EUROPEAN P4 WORKSHOP, EUROP4 2023",
+      "tier": 5,
+      "authors": [
+        "Habib Mostafaei",
+        "Georgios Smaragdakis"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3630047.3630199",
+      "url": "https://doi.org/10.1145/3630047.3630199"
+    },
+    {
+      "id": "providing-security-assurance-hardening-for-open-source-software-hardware-the-sec",
+      "title": "Providing Security Assurance & Hardening for Open Source Software/Hardware: The SecOPERA approach",
+      "year": 2023,
+      "venue": "IEEE CAMAD",
+      "venueFull": "2023 IEEE 28th International Workshop on Computer Aided Modeling and Design of Communication Links and Networks (CAMAD)",
+      "tier": 2,
+      "authors": [],
+      "members": [
+        "antreas-dionysiou"
+      ]
+    },
+    {
+      "id": "10.1145/3618257.3624840",
+      "title": "Pushing Alias Resolution to the Limit",
+      "year": 2023,
+      "venue": "IMC",
+      "venueFull": "ACM Internet Measurement Conference (IMC)",
+      "tier": 2,
+      "authors": [
+        "Taha Albakour",
+        "Oliver Gasser",
+        "Georgios Smaragdakis"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3618257.3624840",
+      "url": "https://doi.org/10.1145/3618257.3624840"
+    },
+    {
+      "id": "10.1109/access.2023.3235409",
+      "title": "Quantifying Dark Web Shops’ Illicit Revenue",
+      "year": 2023,
+      "venue": "IEEE Access",
+      "venueFull": "IEEE Access",
+      "tier": 5,
+      "authors": [
+        "Kris Oosthoek",
+        "Mark van Staalduinen",
+        "Georgios Smaragdakis"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1109/access.2023.3235409",
+      "url": "https://doi.org/10.1109/access.2023.3235409"
+    },
+    {
+      "id": "10.1109/tnet.2023.3234931",
+      "title": "Runtime Verification for Programmable Switches",
+      "year": 2023,
+      "venue": "CoNEXT",
+      "venueFull": "IEEE/ACM Transactions on Networking",
+      "tier": 2,
+      "authors": [
+        "Apoorv Shukla",
+        "Kevin Nico Hudemann",
+        "Zsolt Vági",
+        "Lily Hügerich",
+        "Georgios Smaragdakis",
+        "Artur Hecker",
+        "Stefan Schmid",
+        "Anja Feldmann"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1109/tnet.2023.3234931",
+      "url": "https://doi.org/10.1109/tnet.2023.3234931"
+    },
+    {
+      "id": "10.14722/ndss.2023.23112",
+      "title": "Securing Federated Sensitive Topic Classification against Poisoning Attacks",
+      "year": 2023,
+      "venue": "NDSS",
+      "venueFull": "Network and Distributed System Security Symposium",
+      "tier": 1,
+      "authors": [
+        "Tianyue Chu",
+        "Álvaro García-Recuero",
+        "Costas Iordanou",
+        "Georgios Smaragdakis",
+        "Nikolaos Laoutaris"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.14722/ndss.2023.23112",
+      "url": "https://doi.org/10.14722/ndss.2023.23112"
+    },
+    {
+      "id": "sok-membership-inference-is-harder-than-previously-thought",
+      "title": "Sok: Membership inference is harder than previously thought",
+      "year": 2023,
+      "venue": "PoPETs",
+      "venueFull": "Proceedings on Privacy Enhancing Technologies",
+      "tier": 3,
+      "authors": [],
+      "members": [
+        "antreas-dionysiou"
+      ]
+    },
+    {
+      "id": "10.1145/3548606.3560616",
+      "title": "A Run a Day Won't Keep the Hacker Away: Inference Attacks on Endpoint Privacy Zones in Fitness Tracking Social Networks",
+      "year": 2022,
+      "venue": "ACM CCS",
+      "venueFull": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "tier": 1,
+      "authors": [
+        "Karel Dhondt",
+        "Victor Le Pochat",
+        "Alexios Voulimeneas",
+        "Wouter Joosen",
+        "Stijn Volckaert"
+      ],
+      "members": [
+        "alexios-voulimeneas"
+      ],
+      "doi": "10.1145/3548606.3560616",
+      "url": "https://doi.org/10.1145/3548606.3560616"
+    },
+    {
+      "id": "10.1145/3517745.3561431",
+      "title": "Deep dive into the IoT backend ecosystem",
+      "year": 2022,
+      "venue": "IMC",
+      "venueFull": "ACM Internet Measurement Conference (IMC)",
+      "tier": 2,
+      "authors": [
+        "Said Jawad Saidi",
+        "Srdjan Matic",
+        "Oliver Gasser",
+        "Georgios Smaragdakis",
+        "Anja Feldmann"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3517745.3561431",
+      "url": "https://doi.org/10.1145/3517745.3561431"
+    },
+    {
+      "id": "10.1109/tnsm.2022.3192710",
+      "title": "Delay-Resistant Geo-Distributed Analytics",
+      "year": 2022,
+      "venue": "IEEE Transactions on Network and Service Management",
+      "venueFull": "IEEE Transactions on Network and Service Management",
+      "tier": 5,
+      "authors": [
+        "Habib Mostafaei",
+        "Georgios Smaragdakis",
+        "Thomas Zinner",
+        "Anja Feldmann"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1109/tnsm.2022.3192710",
+      "url": "https://doi.org/10.1109/tnsm.2022.3192710"
+    },
+    {
+      "id": "10.1109/eurosp53844.2022.00022",
+      "title": "Lethe: Practical Data Breach Detection with Zero Persistent Secret State",
+      "year": 2022,
+      "venue": "IEEE EuroS&P",
+      "venueFull": "IEEE European Symposium on Security and Privacy",
+      "tier": 3,
+      "authors": [
+        "Antreas Dionysiou",
+        "Elias Athanasopoulos"
+      ],
+      "members": [
+        "antreas-dionysiou"
+      ],
+      "doi": "10.1109/eurosp53844.2022.00022",
+      "url": "https://doi.org/10.1109/eurosp53844.2022.00022"
+    },
+    {
+      "id": "10.1145/3501247.3531545",
+      "title": "Measuring Web Cookies in Governmental Websites",
+      "year": 2022,
+      "venue": "ACM Web Science Conference",
+      "venueFull": "ACM Web Science Conference (WebSci)",
+      "tier": 5,
+      "authors": [
+        "Matthias Gotze",
+        "Srdjan Matic",
+        "Costas Iordanou",
+        "Georgios Smaragdakis",
+        "Nikolaos Laoutaris"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3501247.3531545",
+      "url": "https://doi.org/10.1145/3501247.3531545"
+    },
+    {
+      "id": "10.1145/3544912.3544915",
+      "title": "One bad apple can spoil your IPv6 privacy",
+      "year": 2022,
+      "venue": "ACM CCR",
+      "venueFull": "ACM SIGCOMM Computer Communication Review",
+      "tier": 2,
+      "authors": [
+        "Said Jawad Saidi",
+        "Oliver Gasser",
+        "Georgios Smaragdakis"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3544912.3544915",
+      "url": "https://doi.org/10.1145/3544912.3544915"
+    },
+    {
+      "id": "10.1145/3492321.3519558",
+      "title": "Sharing is caring: secure and efficient shared memory support for MVEEs",
+      "year": 2022,
+      "venue": "EuroSys",
+      "venueFull": "European Conference on Computer Systems",
+      "tier": 4,
+      "authors": [
+        "Jonas Vinck",
+        "Bert Abrath",
+        "Bart Coppens",
+        "Alexios Voulimeneas",
+        "Bjorn De Sutter",
+        "Stijn Volckaert"
+      ],
+      "members": [
+        "alexios-voulimeneas"
+      ],
+      "doi": "10.1145/3492321.3519558",
+      "url": "https://doi.org/10.1145/3492321.3519558"
+    },
+    {
+      "id": "10.56553/popets-2022-0128",
+      "title": "Time- and Space-Efficient Aggregate Range Queries over Encrypted Databases",
+      "year": 2022,
+      "venue": "PoPETs",
+      "venueFull": "Proceedings on Privacy Enhancing Technologies",
+      "tier": 3,
+      "authors": [
+        "Zachary Espiritu",
+        "Evangelia Anna Markatou",
+        "Roberto Tamassia"
+      ],
+      "members": [
+        "lilika-markatou"
+      ],
+      "doi": "10.56553/popets-2022-0128",
+      "url": "https://doi.org/10.56553/popets-2022-0128"
+    },
+    {
+      "id": "10.1145/3492321.3519560",
+      "title": "You shall not (by)pass!: practical, secure, and fast PKU-based sandboxing",
+      "year": 2022,
+      "venue": "EuroSys",
+      "venueFull": "European Conference on Computer Systems",
+      "tier": 4,
+      "authors": [
+        "Alexios Voulimeneas",
+        "Jonas Vinck",
+        "Ruben Mechelinck",
+        "Stijn Volckaert"
+      ],
+      "members": [
+        "alexios-voulimeneas"
+      ],
+      "doi": "10.1145/3492321.3519560",
+      "url": "https://doi.org/10.1145/3492321.3519560"
+    },
+    {
+      "id": "10.1145/3465212",
+      "title": "A year in lockdown",
+      "year": 2021,
+      "venue": "Communications of the ACM",
+      "venueFull": "Communications of the ACM",
+      "tier": 5,
+      "authors": [
+        "Anja Feldmann",
+        "Oliver Gasser",
+        "Franziska Lichtblau",
+        "Enric Pujol",
+        "Ingmar Poese",
+        "Christoph Dietzel",
+        "Daniel Wagner",
+        "Matthias Wichtlhuber",
+        "Juan Tapiador",
+        "Narseo Vallina-Rodríguez",
+        "Oliver Hohlfeld",
+        "Georgios Smaragdakis"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3465212",
+      "url": "https://doi.org/10.1145/3465212"
+    },
+    {
+      "id": "10.1145/3485212",
+      "title": "A Year in Lockdown: How the Waves of COVID-19 Impact Internet Traffic",
+      "year": 2021,
+      "venue": "Communications of the ACM",
+      "venueFull": "COMMUNICATIONS OF THE ACM",
+      "tier": 5,
+      "authors": [],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3485212",
+      "url": "https://doi.org/10.1145/3485212"
+    },
+    {
+      "id": "analysis-and-takeover-of-the-bitcoin-coordinated-pony-malware",
+      "title": "Analysis and takeover of the bitcoin-coordinated pony malware",
+      "year": 2021,
+      "venue": "ACM AsiaCCS",
+      "venueFull": "Proceedings of the 2021 ACM Asia Conference on Computer and Communications Security",
+      "tier": 3,
+      "authors": [],
+      "members": [
+        "harm-griffioen"
+      ]
+    },
+    {
+      "id": "10.1145/3487552.3487865",
+      "title": "AS-level BGP community usage classification",
+      "year": 2021,
+      "venue": "IMC",
+      "venueFull": "ACM Internet Measurement Conference (IMC)",
+      "tier": 2,
+      "authors": [
+        "Thomas Krenc",
+        "Robert Beverly",
+        "Georgios Smaragdakis"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3487552.3487865",
+      "url": "https://doi.org/10.1145/3487552.3487865"
+    },
+    {
+      "id": "10.1145/3472305.3472885",
+      "title": "Detecting consumer IoT devices through the lens of an ISP",
+      "year": 2021,
+      "venue": "Applied Networking Research Workshop",
+      "venueFull": "Applied Networking Research Workshop (ANRW)",
+      "tier": 5,
+      "authors": [
+        "Said Jawad Saidi",
+        "Anna Maria Mandalari",
+        "Hamed Haddadi",
+        "Daniel J. Dubois",
+        "David Choffnes",
+        "Georgios Smaragdakis",
+        "Anja Feldmann"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3472305.3472885",
+      "url": "https://doi.org/10.1145/3472305.3472885"
+    },
+    {
+      "id": "10.1145/3447852.3458714",
+      "title": "DMVX: Secure and Efficient Multi-Variant Execution in a Distributed Setting",
+      "year": 2021,
+      "venue": "EuroSec",
+      "venueFull": "European Workshop on System Security",
+      "tier": 3,
+      "authors": [
+        "Alexios Voulimeneas",
+        "Dokyung Song",
+        "Per Larsen",
+        "Michael M. Franz",
+        "Stijn Volckaert"
+      ],
+      "members": [
+        "alexios-voulimeneas"
+      ],
+      "doi": "10.1145/3447852.3458714",
+      "url": "https://doi.org/10.1145/3447852.3458714"
+    },
+    {
+      "id": "10.14279/depositonce-12005",
+      "title": "Exploring Network-Wide Flow Data with Flowyager",
+      "year": 2021,
+      "venue": "IEEE Transactions on Network and Service Management",
+      "venueFull": "IEEE TRANSACTIONS ON NETWORK AND SERVICE MANAGEMENT",
+      "tier": 5,
+      "authors": [],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.14279/depositonce-12005",
+      "url": "https://doi.org/10.14279/depositonce-12005"
+    },
+    {
+      "id": "10.1109/infocom42981.2021.9488772",
+      "title": "Fix with P6: Verifying Programmable Switches at Runtime",
+      "year": 2021,
+      "venue": "IEEE INFOCOM",
+      "venueFull": "IEEE Conference on Computer Communications (INFOCOM)",
+      "tier": 2,
+      "authors": [
+        "Apoorv Shukla",
+        "Kevin Nico Hudemann",
+        "Zsolt Vági",
+        "Lily Hügerich",
+        "Georgios Smaragdakis",
+        "Artur Hecker",
+        "Stefan Schmid",
+        "Anja Feldmann"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1109/infocom42981.2021.9488772",
+      "url": "https://doi.org/10.1109/infocom42981.2021.9488772"
+    },
+    {
+      "id": "10.1145/3433210.3453092",
+      "title": "HoneyGen: Generating Honeywords Using Representation Learning",
+      "year": 2021,
+      "venue": "ACM AsiaCCS",
+      "venueFull": "ACM Asia Conference on Computer and Communications Security (ASIA CCS)",
+      "tier": 3,
+      "authors": [
+        "Antreas Dionysiou",
+        "Vassilis Vassiliades",
+        "Elias Athanasopoulos"
+      ],
+      "members": [
+        "antreas-dionysiou"
+      ],
+      "doi": "10.1145/3433210.3453092",
+      "url": "https://doi.org/10.1145/3433210.3453092"
+    },
+    {
+      "id": "implications-of-the-covid-19-pandemic-on-the-internet-traffic",
+      "title": "Implications of the COVID-19 pandemic on the Internet traffic",
+      "year": 2021,
+      "venue": "Breitbandversorgung in Deutschland - 15. ITG-Fachkonferenz",
+      "venueFull": "Breitbandversorgung in Deutschland - 15. ITG-Fachkonferenz",
+      "tier": 5,
+      "authors": [],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "url": "https://research.tudelft.nl/en/publications/38b7e8eb-a47e-440d-b3df-7db0b18626b0"
+    },
+    {
+      "id": "10.1145/3474124.3474213",
+      "title": "Integrating and validating maritime transport security services: Initial results from the CS4EU demonstrator",
+      "year": 2021,
+      "venue": "International Conference on Contemporary Computing",
+      "venueFull": "International Conference on Contemporary Computing",
+      "tier": 5,
+      "authors": [
+        "Christos Grigoriadis",
+        "Spyridon Papastergiou",
+        "Panayiotis Kotzanikolaou",
+        "Christos Douligeris",
+        "Antreas Dionysiou",
+        "Elias Athanasopoulos",
+        "Karin Bernsmed",
+        "Per Håkon Meland",
+        "Liina Kamm"
+      ],
+      "members": [
+        "antreas-dionysiou"
+      ],
+      "doi": "10.1145/3474124.3474213",
+      "url": "https://doi.org/10.1145/3474124.3474213"
+    },
+    {
+      "id": "10.1145/3488658.3493788",
+      "title": "Large scale outage visibility on the control plane",
+      "year": 2021,
+      "venue": "CoNEXT",
+      "venueFull": "Proceedings of the CoNEXT Student Workshop",
+      "tier": 2,
+      "authors": [
+        "Leonard Becker",
+        "Oliver Hohlfeld",
+        "Georgios Smaragdakis"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3488658.3493788",
+      "url": "https://doi.org/10.1145/3488658.3493788"
+    },
+    {
+      "id": "10.1145/3493425.3502757",
+      "title": "No-hop: In-network Distributed Hash Tables",
+      "year": 2021,
+      "venue": "ACM/IEEE Symposium on Architectures for Networking and Communications Systems",
+      "venueFull": "ACM/IEEE Symposium on Architectures for Networking and Communications Systems (ANCS)",
+      "tier": 5,
+      "authors": [
+        "Lily Hügerich",
+        "Apoorv Shukla",
+        "Georgios Smaragdakis"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3493425.3502757",
+      "url": "https://doi.org/10.1145/3493425.3502757"
+    },
+    {
+      "id": "10.1145/3460120.3484552",
+      "title": "Reconstructing with Less: Leakage Abuse Attacks in Two Dimensions",
+      "year": 2021,
+      "venue": "ACM CCS",
+      "venueFull": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "tier": 1,
+      "authors": [
+        "Evangelia Anna Markatou",
+        "Francesca Falzon",
+        "Roberto Tamassia",
+        "William Schor"
+      ],
+      "members": [
+        "lilika-markatou"
+      ],
+      "doi": "10.1145/3460120.3484552",
+      "url": "https://doi.org/10.1145/3460120.3484552"
+    },
+    {
+      "id": "scan-test-execute-adversarial-tactics-in-amplification-ddos-attacks",
+      "title": "Scan, test, execute: Adversarial tactics in amplification DDoS attacks",
+      "year": 2021,
+      "venue": "ACM CCS",
+      "venueFull": "Proceedings of the 2021 ACM SIGSAC Conference on Computer and Communications Security",
+      "tier": 1,
+      "authors": [],
+      "members": [
+        "harm-griffioen"
+      ]
+    },
+    {
+      "id": "10.1145/3452296.3472928",
+      "title": "Seven years in the life of Hypergiants' off-nets",
+      "year": 2021,
+      "venue": "ACM SIGCOMM",
+      "venueFull": "ACM SIGCOMM Conference (SIGCOMM)",
+      "tier": 2,
+      "authors": [
+        "Petros Gigis",
+        "Matt Calder",
+        "Lefteris Manassakis",
+        "George Nomikos",
+        "Vasileios Kotronis",
+        "Xenofontas A. Dimitropoulos",
+        "Ethan Katz-Bassett",
+        "Georgios Smaragdakis"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3452296.3472928",
+      "url": "https://doi.org/10.1145/3452296.3472928"
+    },
+    {
+      "id": "sip-bruteforcing-in-the-wild-an-assessment-of-adversaries-techniques-and-tools",
+      "title": "SIP Bruteforcing in the Wild-An Assessment of Adversaries, Techniques and Tools",
+      "year": 2021,
+      "venue": "IFIP Networking",
+      "venueFull": "2021 IFIP Networking Conference (IFIP Networking)",
+      "tier": 2,
+      "authors": [],
+      "members": [
+        "harm-griffioen"
+      ]
+    },
+    {
+      "id": "10.1145/3484266.3487371",
+      "title": "Towards a traffic map of the Internet: Connecting the dots between popular services and users",
+      "year": 2021,
+      "venue": "ACM Workshop on Hot Topics in Networks",
+      "venueFull": "ACM Workshop on Hot Topics in Networks (HotNets)",
+      "tier": 5,
+      "authors": [
+        "Thomas Koch",
+        "Weifan Jiang",
+        "Tao Luo",
+        "Petros Gigis",
+        "Yunfan Zhang",
+        "Kévin Vermeulen",
+        "Emile Aben",
+        "Matt Calder",
+        "Ethan Katz-Bassett",
+        "Lefteris Manassakis",
+        "Georgios Smaragdakis",
+        "Narseo Vallina-Rodríguez"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3484266.3487371",
+      "url": "https://doi.org/10.1145/3484266.3487371"
+    },
+    {
+      "id": "10.1145/3474369.3486871",
+      "title": "Unicode Evil: Evading NLP Systems Using Visual Similarities of Text Characters",
+      "year": 2021,
+      "venue": "ACM Workshop on Artificial Intelligence and Security",
+      "venueFull": "ACM Workshop on Artificial Intelligence and Security (AISec)",
+      "tier": 5,
+      "authors": [
+        "Antreas Dionysiou",
+        "Elias Athanasopoulos"
+      ],
+      "members": [
+        "antreas-dionysiou"
+      ],
+      "doi": "10.1145/3474369.3486871",
+      "url": "https://doi.org/10.1145/3474369.3486871"
+    },
+    {
+      "id": "10.1145/3460120.3485385",
+      "title": "United We Stand: Collaborative Detection and Mitigation of Amplification DDoS Attacks at Scale",
+      "year": 2021,
+      "venue": "ACM CCS",
+      "venueFull": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "tier": 1,
+      "authors": [
+        "Daniel Wagner",
+        "Daniel Kopp",
+        "Matthias Wichtlhuber",
+        "Christoph Dietzel",
+        "Oliver Hohlfeld",
+        "Georgios Smaragdakis",
+        "Anja Feldmann"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3460120.3485385",
+      "url": "https://doi.org/10.1145/3460120.3485385"
+    },
+    {
+      "id": "a-different-cup-of-ti-the-added-value-of-commercial-threat-intelligence",
+      "title": "A different cup of TI? the added value of commercial threat intelligence",
+      "year": 2020,
+      "venue": "USENIX Security",
+      "venueFull": "29th USENIX security symposium (USENIX security 20)",
+      "tier": 1,
+      "authors": [],
+      "members": [
+        "harm-griffioen"
+      ]
+    },
+    {
+      "id": "10.1145/3419394.3423650",
+      "title": "A Haystack Full of Needles: Scalable Detection of IoT Devices in the Wild",
+      "year": 2020,
+      "venue": "IMC",
+      "venueFull": "ACM Internet Measurement Conference (IMC)",
+      "tier": 2,
+      "authors": [
+        "Said Jawad Saidi",
+        "Anna Maria Mandalari",
+        "Roman Kolcun",
+        "Hamed Haddadi",
+        "Daniel J. Dubois",
+        "David Choffnes",
+        "Georgios Smaragdakis",
+        "Anja Feldmann"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3419394.3423650",
+      "url": "https://doi.org/10.1145/3419394.3423650"
+    },
+    {
+      "id": "discovering-collaboration-unveiling-slow-distributed-scanners-based-on-common-he",
+      "title": "Discovering collaboration: Unveiling slow, distributed scanners based on common header field patterns",
+      "year": 2020,
+      "venue": "NOMS 2020-2020 IEEE/IFIP Network Operations and Management Symposium",
+      "venueFull": "NOMS 2020-2020 IEEE/IFIP Network Operations and Management Symposium",
+      "tier": 5,
+      "authors": [],
+      "members": [
+        "harm-griffioen"
+      ]
+    },
+    {
+      "id": "10.1007/978-3-030-52683-2_11",
+      "title": "Distributed Heterogeneous N-Variant Execution",
+      "year": 2020,
+      "venue": "Lecture notes in computer science",
+      "venueFull": "Lecture notes in computer science",
+      "tier": 5,
+      "authors": [
+        "Alexios Voulimeneas",
+        "Dokyung Song",
+        "Fabian Parzefall",
+        "Yeoul Na",
+        "Per Larsen",
+        "Michael Franz",
+        "Stijn Volckaert"
+      ],
+      "members": [
+        "alexios-voulimeneas"
+      ],
+      "doi": "10.1007/978-3-030-52683-2_11",
+      "url": "https://doi.org/10.1007/978-3-030-52683-2_11"
+    },
+    {
+      "id": "10.1145/3378679.3394532",
+      "title": "Edge Replication Strategies for Wide-Area Distributed Processing",
+      "year": 2020,
+      "venue": "Third ACM International Workshop on Edge Systems, Analytics and Networking",
+      "venueFull": "PROCEEDINGS OF THE THIRD ACM INTERNATIONAL WORKSHOP ON EDGE SYSTEMS, ANALYTICS AND NETWORKING (EDGESYS'20)",
+      "tier": 5,
+      "authors": [
+        "Niklas Semmler",
+        "Matthias Rost",
+        "Georgios Smaragdakis",
+        "Anja Feldmann"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3378679.3394532",
+      "url": "https://doi.org/10.1145/3378679.3394532"
+    },
+    {
+      "id": "examining-mirai-s-battle-over-the-internet-of-things",
+      "title": "Examining Mirai's battle over the Internet of Things",
+      "year": 2020,
+      "venue": "ACM CCS",
+      "venueFull": "Proceedings of the 2020 ACM SIGSAC Conference on Computer and Communications Security",
+      "tier": 1,
+      "authors": [],
+      "members": [
+        "harm-griffioen"
+      ]
+    },
+    {
+      "id": "10.1145/3372297.3417275",
+      "title": "Full Database Reconstruction in Two Dimensions",
+      "year": 2020,
+      "venue": "ACM CCS",
+      "venueFull": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "tier": 1,
+      "authors": [
+        "Francesca Falzon",
+        "Evangelia Anna Markatou",
+        "Akshima",
+        "David Cash",
+        "Adam Rivkin",
+        "Jesse Stern",
+        "Roberto Tamassia"
+      ],
+      "members": [
+        "lilika-markatou"
+      ],
+      "doi": "10.1145/3372297.3417275",
+      "url": "https://doi.org/10.1145/3372297.3417275"
+    },
+    {
+      "id": "10.1145/3419394.3423653",
+      "title": "Identifying Sensitive URLs at Web-Scale",
+      "year": 2020,
+      "venue": "IMC",
+      "venueFull": "ACM Internet Measurement Conference (IMC)",
+      "tier": 2,
+      "authors": [
+        "Srdjan Matic",
+        "Costas Iordanou",
+        "Georgios Smaragdakis",
+        "Nikolaos Laoutaris"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3419394.3423653",
+      "url": "https://doi.org/10.1145/3419394.3423653"
+    },
+    {
+      "id": "10.1145/3386367.3432731",
+      "title": "Keep your Communities Clean: Exploring the Routing Message Impact of BGP Communities",
+      "year": 2020,
+      "venue": "CoNEXT",
+      "venueFull": "ACM International Conference on emerging Networking EXperiments and Technologies (CoNEXT)",
+      "tier": 2,
+      "authors": [
+        "Thomas Krenc",
+        "Robert Beverly",
+        "Georgios Smaragdakis"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3386367.3432731",
+      "url": "https://doi.org/10.1145/3386367.3432731"
+    },
+    {
+      "id": "quality-evaluation-of-cyber-threat-intelligence-feeds",
+      "title": "Quality evaluation of cyber threat intelligence feeds",
+      "year": 2020,
+      "venue": "ACNS",
+      "venueFull": "Applied Cryptography and Network Security: 18th International Conference, ACNS 2020, Rome, Italy, October 19--22, 2020, Proceedings, Part II 18",
+      "tier": 3,
+      "authors": [],
+      "members": [
+        "harm-griffioen"
+      ]
+    },
+    {
+      "id": "quantifying-autonomous-system-ip-churn-using-attack-traffic-of-botnets",
+      "title": "Quantifying autonomous system ip churn using attack traffic of botnets",
+      "year": 2020,
+      "venue": "International Conference on Availability, Reliability and Security",
+      "venueFull": "Proceedings of the 15th International Conference on Availability, Reliability and Security",
+      "tier": 5,
+      "authors": [],
+      "members": [
+        "harm-griffioen"
+      ]
+    },
+    {
+      "id": "quantifying-tcp-syn-ddos-resilience-a-longitudinal-study-of-internet-services",
+      "title": "Quantifying TCP SYN DDoS resilience: A longitudinal study of Internet services",
+      "year": 2020,
+      "venue": "IFIP Networking",
+      "venueFull": "2020 IFIP Networking Conference (Networking)",
+      "tier": 2,
+      "authors": [],
+      "members": [
+        "harm-griffioen"
+      ]
+    },
+    {
+      "id": "10.1016/j.cose.2020.101947",
+      "title": "SoK: Machine vs. machine – A systematic classification of automated machine learning-based CAPTCHA solvers",
+      "year": 2020,
+      "venue": "Computers & Security",
+      "venueFull": "Computers & Security",
+      "tier": 3,
+      "authors": [
+        "Antreas Dionysiou",
+        "Elias Athanasopoulos"
+      ],
+      "members": [
+        "antreas-dionysiou"
+      ],
+      "doi": "10.1016/j.cose.2020.101947",
+      "url": "https://doi.org/10.1016/j.cose.2020.101947"
+    },
+    {
+      "id": "10.1145/3419394.3423658",
+      "title": "The Lockdown Effect: Implications of the COVID-19 Pandemic on Internet Traffic",
+      "year": 2020,
+      "venue": "IMC",
+      "venueFull": "ACM Internet Measurement Conference (IMC)",
+      "tier": 2,
+      "authors": [
+        "Anja Feldmann",
+        "Oliver Gasser",
+        "Franziska Lichtblau",
+        "Enric Pujol",
+        "Ingmar Poese",
+        "Christoph Dietzel",
+        "Daniel Wagner",
+        "Matthias Wichtlhuber",
+        "Juan Tapiador",
+        "Narseo Vallina-Rodríguez",
+        "Oliver Hohlfeld",
+        "Georgios Smaragdakis"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3419394.3423658",
+      "url": "https://doi.org/10.1145/3419394.3423658"
+    },
+    {
+      "id": "10.1145/3390251.3390258",
+      "title": "The state of network neutrality regulation",
+      "year": 2020,
+      "venue": "ACM CCR",
+      "venueFull": "ACM SIGCOMM Computer Communication Review",
+      "tier": 2,
+      "authors": [
+        "Volker Stocker",
+        "Georgios Smaragdakis",
+        "William H Lehr"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3390251.3390258",
+      "url": "https://doi.org/10.1145/3390251.3390258"
+    },
+    {
+      "id": "10.1145/3419394.3423656",
+      "title": "Who's left behind? Measuring Adoption of Application Updates at Scale",
+      "year": 2020,
+      "venue": "IMC",
+      "venueFull": "ACM Internet Measurement Conference (IMC)",
+      "tier": 2,
+      "authors": [
+        "John P. Rula",
+        "Philipp Richter",
+        "Georgios Smaragdakis",
+        "Arthur Berger"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3419394.3423656",
+      "url": "https://doi.org/10.1145/3419394.3423656"
+    },
+    {
+      "id": "designing-a-cognitive-agent-connector-for-complex-environments-a-case-study-with",
+      "title": "Designing a cognitive agent connector for complex environments: a case study with starcraft",
+      "year": 2019,
+      "venue": "Engineering Multi-Agent Systems: 6th International Workshop",
+      "venueFull": "Engineering Multi-Agent Systems: 6th International Workshop, EMAS 2018, Stockholm, Sweden, July 14-15, 2018, Revised Selected Papers 6",
+      "tier": 5,
+      "authors": [],
+      "members": [
+        "harm-griffioen"
+      ]
+    },
+    {
+      "id": "10.1109/icdcs.2019.00167",
+      "title": "Distributed Mega-Datasets: The Need for Novel Computing Primitives",
+      "year": 2019,
+      "venue": "IEEE International Conference on Distributed Computing Systems",
+      "venueFull": "IEEE International Conference on Distributed Computing Systems (ICDCS)",
+      "tier": 5,
+      "authors": [
+        "Niklas Semmler",
+        "Georgios Smaragdakis",
+        "Anja Feldmann"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1109/icdcs.2019.00167",
+      "url": "https://doi.org/10.1109/icdcs.2019.00167"
+    },
+    {
+      "id": "fingerprinting-tooling-used-for-ssh-compromisation-attempts",
+      "title": "Fingerprinting tooling used for SSH compromisation attempts",
+      "year": 2019,
+      "venue": "RAID",
+      "venueFull": "22nd International Symposium on Research in Attacks, Intrusions and Defenses (RAID 2019)",
+      "tier": 3,
+      "authors": [],
+      "members": [
+        "harm-griffioen"
+      ]
+    },
+    {
+      "id": "10.1007/978-3-030-30215-3_2",
+      "title": "Full Database Reconstruction with Access and Search Pattern Leakage",
+      "year": 2019,
+      "venue": "Lecture notes in computer science",
+      "venueFull": "Lecture notes in computer science",
+      "tier": 5,
+      "authors": [
+        "Evangelia Anna Markatou",
+        "Roberto Tamassia"
+      ],
+      "members": [
+        "lilika-markatou"
+      ],
+      "doi": "10.1007/978-3-030-30215-3_2",
+      "url": "https://doi.org/10.1007/978-3-030-30215-3_2"
+    },
+    {
+      "id": "10.14279/depositonce-9383",
+      "title": "Online Replication Strategies for Distributed Data Stores",
+      "year": 2019,
+      "venue": "Open journal of internet of things",
+      "venueFull": "Open journal of internet of things",
+      "tier": 5,
+      "authors": [
+        "Niklas Semmler",
+        "Georgios Smaragdakis",
+        "Anja Feldmann"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.14279/depositonce-9383",
+      "url": "https://doi.org/10.14279/depositonce-9383"
+    },
+    {
+      "id": "10.1109/tnet.2018.2890248",
+      "title": "Optimizing Gradual SDN Upgrades in ISP Networks",
+      "year": 2019,
+      "venue": "CoNEXT",
+      "venueFull": "IEEE/ACM Transactions on Networking",
+      "tier": 2,
+      "authors": [
+        "Konstantinos Poularakis",
+        "George Iosifidis",
+        "Georgios Smaragdakis",
+        "Leandros Tassiulas"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1109/tnet.2018.2890248",
+      "url": "https://doi.org/10.1109/tnet.2018.2890248"
+    },
+    {
+      "id": "10.1145/3359989.3365430",
+      "title": "Steering Hyper-Giants' Traffic at Scale",
+      "year": 2019,
+      "venue": "CoNEXT",
+      "venueFull": "ACM International Conference on emerging Networking EXperiments and Technologies (CoNEXT)",
+      "tier": 2,
+      "authors": [
+        "Enric Pujol",
+        "Ingmar Poese",
+        "Johannes Zerwas",
+        "Georgios Smaragdakis",
+        "Anja Feldmann"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3359989.3365430",
+      "url": "https://doi.org/10.1145/3359989.3365430"
+    },
+    {
+      "id": "taxonomy-and-adversarial-strategies-of-random-subdomain-attacks",
+      "title": "Taxonomy and adversarial strategies of random subdomain attacks",
+      "year": 2019,
+      "venue": "IFIP International Conference on New Technologies, Mobility and Security",
+      "venueFull": "2019 10th IFIP International Conference on New Technologies, Mobility and Security (NTMS)",
+      "tier": 5,
+      "authors": [],
+      "members": [
+        "harm-griffioen"
+      ]
+    },
+    {
+      "id": "10.1145/3314212.3314217",
+      "title": "The Dagstuhl Beginners Guide to Reproducibility for Experimental Networking Research",
+      "year": 2019,
+      "venue": "ACM CCR",
+      "venueFull": "ACM SIGCOMM Computer Communication Review",
+      "tier": 2,
+      "authors": [
+        "Vaibhav Kumar Bajpai",
+        "Anna Brunström",
+        "Anja Feldmann",
+        "Wolfgang Kellerer",
+        "Aiko Pras",
+        "Henning G. Schulzrinne",
+        "Georgios Smaragdakis",
+        "Matthias Wählisch",
+        "Klaus Wehrle"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3314212.3314217",
+      "url": "https://doi.org/10.1145/3314212.3314217"
+    },
+    {
+      "id": "tpc-chair-s-message",
+      "title": "TPC chair's message",
+      "year": 2019,
+      "venue": "CoNEXT",
+      "venueFull": "CoNEXT 2019 - Proceedings of the 15th International Conference on Emerging Networking Experiments and Technologies",
+      "tier": 2,
+      "authors": [],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "url": "http://www.scopus.com/inward/record.url?eid=2-s2.0-85080746512&partnerID=MN8TOARS"
+    },
+    {
+      "id": "10.1145/3278532.3278557",
+      "title": "BGP Communities: Even more Worms in the Routing Can",
+      "year": 2018,
+      "venue": "IMC",
+      "venueFull": "ACM Internet Measurement Conference (IMC)",
+      "tier": 2,
+      "authors": [
+        "Florian Streibelt",
+        "Franziska Lichtblau",
+        "Robert Beverly",
+        "Anja Feldmann",
+        "Cristel Pelsser",
+        "Georgios Smaragdakis",
+        "Randy Bush"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3278532.3278557",
+      "url": "https://doi.org/10.1145/3278532.3278557"
+    },
+    {
+      "id": "10.1145/3234200.3234225",
+      "title": "Flowtree: Enabling Distributed Flow Summarization at Scale",
+      "year": 2018,
+      "venue": "ACM SIGCOMM",
+      "venueFull": "ACM SIGCOMM Conference Posters and Demos",
+      "tier": 2,
+      "authors": [
+        "Said Jawad Saidi",
+        "Damien Foucard",
+        "Georgios Smaragdakis",
+        "Anja Feldmann"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3234200.3234225",
+      "url": "https://doi.org/10.1145/3234200.3234225"
+    },
+    {
+      "id": "starcraft-as-a-testbed-for-engineering-complex-distributed-systems-using-cogniti",
+      "title": "StarCraft as a testbed for engineering complex distributed systems using cognitive agent technology",
+      "year": 2018,
+      "venue": "International Conference on Autonomous Agents and MultiAgent Systems",
+      "venueFull": "Proceedings of the 17th International Conference on Autonomous Agents and MultiAgent Systems",
+      "tier": 5,
+      "authors": [],
+      "members": [
+        "harm-griffioen"
+      ]
+    },
+    {
+      "id": "10.1145/3281411.3281413",
+      "title": "Stellar: Network Attack Mitigation using Advanced Blackholing",
+      "year": 2018,
+      "venue": "CoNEXT",
+      "venueFull": "ACM International Conference on emerging Networking EXperiments and Technologies (CoNEXT)",
+      "tier": 2,
+      "authors": [
+        "Christoph Dietzel",
+        "Matthias Wichtlhuber",
+        "Georgios Smaragdakis",
+        "Anja Feldmann"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3281411.3281413",
+      "url": "https://doi.org/10.1145/3281411.3281413"
+    },
+    {
+      "id": "10.1145/3278532.3278561",
+      "title": "Tracing Cross Border Web Tracking",
+      "year": 2018,
+      "venue": "IMC",
+      "venueFull": "ACM Internet Measurement Conference (IMC)",
+      "tier": 2,
+      "authors": [
+        "Costas Iordanou",
+        "Georgios Smaragdakis",
+        "Ingmar Poese",
+        "Nikolaos Laoutaris"
+      ],
+      "members": [
+        "george-smaragdakis"
+      ],
+      "doi": "10.1145/3278532.3278561",
+      "url": "https://doi.org/10.1145/3278532.3278561"
+    }
+  ]
+}

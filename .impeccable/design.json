@@ -1,0 +1,440 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T16:21:18.838497+00:00",
+  "title": "Design System: Cyber Security @ TU Delft",
+  "extensions": {
+    "colorMeta": {
+      "delft-cyan": {
+        "role": "primary",
+        "displayName": "Delft Cyan",
+        "canonical": "#00a6d6",
+        "cssVar": "--cyan",
+        "tonalRamp": [
+          "#00303f",
+          "#004a60",
+          "#006482",
+          "#007ba3",
+          "#00a6d6",
+          "#5cc6e6",
+          "#a8e0f1",
+          "#e5f6fb"
+        ],
+        "contrastNote": "White text on this field is 2.8:1 (fails WCAG AA); accepted brand commitment per PRODUCT.md 'Panel'. Keep panel type large."
+      },
+      "cyan-ink": {
+        "role": "primary",
+        "displayName": "Cyan Ink",
+        "canonical": "#007ba3",
+        "cssVar": "--cyan-ink",
+        "tonalRamp": [
+          "#00303f",
+          "#004a60",
+          "#006482",
+          "#007ba3",
+          "#00a6d6",
+          "#5cc6e6",
+          "#a8e0f1",
+          "#e5f6fb"
+        ]
+      },
+      "cyan-wash": {
+        "role": "primary",
+        "displayName": "Cyan Wash",
+        "canonical": "#e5f6fb",
+        "cssVar": "--cyan-wash",
+        "tonalRamp": [
+          "#00303f",
+          "#004a60",
+          "#006482",
+          "#007ba3",
+          "#00a6d6",
+          "#5cc6e6",
+          "#a8e0f1",
+          "#e5f6fb"
+        ]
+      },
+      "delft-navy": {
+        "role": "neutral",
+        "displayName": "Delft Navy",
+        "canonical": "#0c2340",
+        "cssVar": "--navy",
+        "tonalRamp": [
+          "#0c2340",
+          "#1f3a5c",
+          "#3d4f66",
+          "#5b6d85",
+          "#7f8ea3",
+          "#a7b2c1",
+          "#cfd6df",
+          "#eef1f5"
+        ]
+      },
+      "navy-soft": {
+        "role": "neutral",
+        "displayName": "Navy Soft",
+        "canonical": "#0c2340cc",
+        "cssVar": "--navy-soft",
+        "tonalRamp": [
+          "#0c2340",
+          "#1f3a5c",
+          "#3d4f66",
+          "#5b6d85",
+          "#7f8ea3",
+          "#a7b2c1",
+          "#cfd6df",
+          "#eef1f5"
+        ]
+      },
+      "navy-muted": {
+        "role": "neutral",
+        "displayName": "Navy Muted",
+        "canonical": "#3d4f66",
+        "cssVar": "--navy-muted",
+        "tonalRamp": [
+          "#0c2340",
+          "#1f3a5c",
+          "#3d4f66",
+          "#5b6d85",
+          "#7f8ea3",
+          "#a7b2c1",
+          "#cfd6df",
+          "#eef1f5"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#0c234024",
+        "cssVar": "--rule",
+        "tonalRamp": [
+          "#0c2340",
+          "#1f3a5c",
+          "#3d4f66",
+          "#5b6d85",
+          "#7f8ea3",
+          "#a7b2c1",
+          "#cfd6df",
+          "#eef1f5"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "cssVar": "--paper",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#5c5c5c",
+          "#7a7a7a",
+          "#a3a3a3",
+          "#cccccc",
+          "#ededed",
+          "#ffffff"
+        ]
+      },
+      "panel-link-rule": {
+        "role": "neutral",
+        "displayName": "Panel Link Rule",
+        "canonical": "#ffffffb3",
+        "context": "link underline on the delft-cyan panel",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#5c5c5c",
+          "#7a7a7a",
+          "#a3a3a3",
+          "#cccccc",
+          "#ededed",
+          "#ffffff"
+        ]
+      },
+      "panel-hairline": {
+        "role": "neutral",
+        "displayName": "Panel Hairline",
+        "canonical": "#ffffff80",
+        "context": "divider on the delft-cyan panel",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#5c5c5c",
+          "#7a7a7a",
+          "#a3a3a3",
+          "#cccccc",
+          "#ededed",
+          "#ffffff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "panel-numeral": {
+        "displayName": "Panel Numeral",
+        "purpose": "Area number in the cyan panel on research area pages; white on cyan."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page title inside the cyan panel, white; one per page."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Area numerals 1, 2, 3 in Cyan Ink in list rows."
+      },
+      "initials": {
+        "displayName": "Initials",
+        "purpose": "Portrait placeholder initials in Cyan Ink."
+      },
+      "numeral-compact": {
+        "displayName": "Numeral Compact",
+        "purpose": "Area numerals under 40rem."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Area titles in the numbered rows."
+      },
+      "section": {
+        "displayName": "Section",
+        "purpose": "Section heads and publication tier titles under a navy rule."
+      },
+      "prose-heading": {
+        "displayName": "Prose Heading",
+        "purpose": "h2 inside running prose."
+      },
+      "brand": {
+        "displayName": "Brand",
+        "purpose": "Top panel line, white: 'Delft University of Technology' on home, 'Cyber Security @ TU Delft' on inner pages."
+      },
+      "title-large": {
+        "displayName": "Title Large",
+        "purpose": "Faculty card names."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Venue headings, pager titles, contact names, prose h3."
+      },
+      "intro": {
+        "displayName": "Intro",
+        "purpose": "The claim under the panel title."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Area-page prose and contact address; student card names in slab."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text at a 68ch measure."
+      },
+      "body-strong": {
+        "displayName": "Body Strong",
+        "purpose": "Navigation links and table cells."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Secondary text: authors, positions, topics, name lines, filters, footer."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Metadata, years, venues, area tags, chips, table headers."
+      }
+    },
+    "shadows": [],
+    "focus": [
+      {
+        "name": "focus-ring",
+        "value": "outline: 3px solid #0c2340; outline-offset: 3px",
+        "purpose": "All interactive elements, including inside the cyan panel (white would be too faint); person cards use 6px offset."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All transitions (--ease-out)."
+      },
+      {
+        "name": "underline-grow",
+        "value": "background-size 0.35s ease-out",
+        "purpose": "3px cyan underline growing under area titles on hover/focus."
+      },
+      {
+        "name": "state-change",
+        "value": "0.2s ease-out",
+        "purpose": "Nav underline colour, filter button background."
+      },
+      {
+        "name": "card-dim",
+        "value": "opacity/filter 0.35s ease-out",
+        "purpose": "Filtered-out person cards dim to 0.28 opacity, grayscale."
+      },
+      {
+        "name": "panel-title-out",
+        "value": "180ms ease-in, translateY(-0.75rem), fade",
+        "purpose": "View transition: old page title lifts away."
+      },
+      {
+        "name": "panel-title-in",
+        "value": "420ms ease-out, 60ms delay, from translateY(1.25rem), fade",
+        "purpose": "View transition: new page title rises in."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "durations 0.01ms; view-transition animations none",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "single-column",
+        "value": "60rem"
+      },
+      {
+        "name": "narrow",
+        "value": "40rem"
+      }
+    ],
+    "radii": [
+      {
+        "name": "none",
+        "value": "0px",
+        "purpose": "The only radius; everything is square."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Cyan Panel",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Signature full-height TU Delft cyan field with white type, holding the brand, page title and claim.",
+      "html": "<header class=\"ds-panel\"><a class=\"ds-brand\" href=\"#\">Cyber Security @ TU Delft</a><div class=\"ds-panel-title\"><p class=\"ds-numeral\" aria-hidden=\"true\">1</p><h1>Network Security</h1><p class=\"ds-intro\">How the Internet is attacked, measured at Internet scale.</p><p class=\"ds-proof\">Organizers of ACM CCS 2026. We publish at <a href=\"#\">IEEE S&amp;P, USENIX Security, CCS, NDSS</a>.</p></div></header>",
+      "css": ":host{--cyan:#00a6d6;--cyan-ink:#007ba3;--cyan-wash:#e5f6fb;--navy:#0c2340;--navy-soft:#0c2340cc;--navy-muted:#3d4f66;--rule:#0c234024;--paper:#ffffff;--font-slab:'Roboto Slab Variable','Roboto Slab',Georgia,serif;--font-text:'Roboto Variable',Roboto,'Helvetica Neue',Arial,sans-serif;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-panel{display:flex;flex-direction:column;min-height:460px;width:360px;padding:3rem 2rem;background:var(--cyan);color:#fff;font-family:var(--font-text);box-sizing:border-box}.ds-panel a{color:inherit;text-decoration-color:#ffffffb3;text-underline-offset:.2em}.ds-panel a:hover{text-decoration-color:#fff}.ds-panel a:focus-visible{outline:3px solid var(--navy);outline-offset:3px}.ds-panel a:active{text-decoration-thickness:2px}.ds-brand{align-self:flex-start;font-family:var(--font-slab);font-weight:700;font-size:1.375rem;line-height:1.15;text-decoration:none}.ds-brand:hover{text-decoration:underline;text-decoration-color:#fff;text-decoration-thickness:2px}.ds-panel-title{margin-top:auto;padding-top:4rem}.ds-numeral{margin:0 0 1.5rem;color:#fff;font-family:var(--font-slab);font-weight:700;font-size:5rem;line-height:.85;letter-spacing:-.03em}.ds-panel h1{margin:0;font-family:var(--font-slab);font-weight:700;font-size:2.5rem;line-height:1.02;letter-spacing:-.015em}.ds-intro{margin:1.5rem 0 0;font-size:1.125rem;line-height:1.5;max-width:34ch}.ds-proof{margin:1.5rem 0 0;padding-top:1rem;border-top:1px solid #ffffff80;font-size:.9375rem;line-height:1.5;max-width:38ch}.ds-proof a{font-weight:500}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Top text navigation; 3px underline turns hairline on hover and cyan for the current page.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">Research</a><a href=\"#\" aria-current=\"page\">People</a><a href=\"#\">Publications</a><a href=\"#\">Teaching</a><a href=\"#\">Contact</a></nav>",
+      "css": ":host{--cyan:#00a6d6;--cyan-ink:#007ba3;--cyan-wash:#e5f6fb;--navy:#0c2340;--navy-soft:#0c2340cc;--navy-muted:#3d4f66;--rule:#0c234024;--paper:#ffffff;--font-slab:'Roboto Slab Variable','Roboto Slab',Georgia,serif;--font-text:'Roboto Variable',Roboto,'Helvetica Neue',Arial,sans-serif;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-nav{display:flex;flex-wrap:wrap;gap:.5rem 2rem;font-family:var(--font-text)}.ds-nav a{display:inline-block;padding:.25rem 0;font-size:1rem;font-weight:500;color:var(--navy);text-decoration:none;border-bottom:3px solid transparent;transition:border-color .2s var(--ease-out)}.ds-nav a:hover{border-bottom-color:var(--rule)}.ds-nav a[aria-current=page]{border-bottom-color:var(--cyan)}.ds-nav a:focus-visible{outline:3px solid var(--navy);outline-offset:3px}.ds-nav a:active{border-bottom-color:var(--cyan-ink)}"
+    },
+    {
+      "name": "Area Row",
+      "kind": "custom",
+      "refersTo": "area-row",
+      "description": "Signature numbered research-area row: cyan-ink slab numeral, slab title, summary, faculty names.",
+      "html": "<ol class=\"ds-rows\"><li class=\"ds-row\"><span class=\"ds-num\">1</span><div><h3 class=\"ds-title\"><a href=\"#\">Network Security</a></h3><p class=\"ds-summary\">Internet-scale measurement of attacks, botnets and DNS abuse.</p><p class=\"ds-who\"><a href=\"#\">George Smaragdakis</a> <span class=\"ds-sep\">&middot;</span> <a href=\"#\">Harm Griffioen</a></p></div></li><li class=\"ds-row\"><span class=\"ds-num\">2</span><div><h3 class=\"ds-title\"><a href=\"#\">System Security</a></h3><p class=\"ds-summary\">Hardening operating systems and software against exploitation.</p></div></li></ol>",
+      "css": ":host{--cyan:#00a6d6;--cyan-ink:#007ba3;--cyan-wash:#e5f6fb;--navy:#0c2340;--navy-soft:#0c2340cc;--navy-muted:#3d4f66;--rule:#0c234024;--paper:#ffffff;--font-slab:'Roboto Slab Variable','Roboto Slab',Georgia,serif;--font-text:'Roboto Variable',Roboto,'Helvetica Neue',Arial,sans-serif;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-rows{list-style:none;margin:0;padding:0;font-family:var(--font-text);color:var(--navy)}.ds-row{display:grid;grid-template-columns:4.5rem minmax(0,1fr);padding:2rem 0;border-top:1px solid var(--rule)}.ds-row:first-child{border-top:0;padding-top:0}.ds-num{font-family:var(--font-slab);font-weight:700;font-size:2.75rem;line-height:.95;color:var(--cyan-ink)}.ds-title{margin:0;font-family:var(--font-slab);font-weight:700;font-size:1.875rem;line-height:1.12;letter-spacing:-.01em}.ds-title a{color:inherit;text-decoration:none;background-image:linear-gradient(var(--cyan),var(--cyan));background-size:0% 3px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .35s var(--ease-out)}.ds-title a:hover,.ds-title a:focus-visible{background-size:100% 3px}.ds-title a:focus-visible{outline:3px solid var(--navy);outline-offset:3px}.ds-summary{margin:.5rem 0 0;font-size:1.0625rem;line-height:1.55;color:var(--navy-soft);max-width:58ch}.ds-who{margin:1rem 0 0;font-size:.9375rem;font-weight:500}.ds-who a{color:inherit;text-decoration-color:var(--rule);text-underline-offset:.2em}.ds-who a:hover{text-decoration-color:var(--cyan)}.ds-sep{color:var(--navy-muted)}"
+    },
+    {
+      "name": "Section Head",
+      "kind": "custom",
+      "refersTo": "section",
+      "description": "Full navy rule, slab section heading, cyan-ink 'see all' link.",
+      "html": "<div class=\"ds-section-head\"><h2>Recent papers</h2><a href=\"#\">All publications by venue</a></div>",
+      "css": ":host{--cyan:#00a6d6;--cyan-ink:#007ba3;--cyan-wash:#e5f6fb;--navy:#0c2340;--navy-soft:#0c2340cc;--navy-muted:#3d4f66;--rule:#0c234024;--paper:#ffffff;--font-slab:'Roboto Slab Variable','Roboto Slab',Georgia,serif;--font-text:'Roboto Variable',Roboto,'Helvetica Neue',Arial,sans-serif;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding-top:1rem;border-top:1px solid var(--navy);font-family:var(--font-text);color:var(--navy)}.ds-section-head h2{margin:0;font-family:var(--font-slab);font-weight:700;font-size:1.625rem;line-height:1.12;letter-spacing:-.01em}.ds-section-head a{font-size:.95rem;color:var(--cyan-ink);white-space:nowrap;text-decoration-thickness:1px;text-underline-offset:.2em}.ds-section-head a:hover{text-decoration-thickness:2px}.ds-section-head a:focus-visible{outline:3px solid var(--navy);outline-offset:3px}"
+    },
+    {
+      "name": "Person Card",
+      "kind": "card",
+      "refersTo": "person-card",
+      "description": "Borderless portrait card; whole card links out; slab name, position, area tag.",
+      "html": "<ul class=\"ds-cards\"><li class=\"ds-card\"><div class=\"ds-photo\"><span class=\"ds-initials\">AV</span></div><h3 class=\"ds-name\"><a href=\"#\">Alexios Voulimeneas</a></h3><p class=\"ds-position\">Assistant Professor</p><p class=\"ds-meta\"><b>2</b> System Security</p></li></ul>",
+      "css": ":host{--cyan:#00a6d6;--cyan-ink:#007ba3;--cyan-wash:#e5f6fb;--navy:#0c2340;--navy-soft:#0c2340cc;--navy-muted:#3d4f66;--rule:#0c234024;--paper:#ffffff;--font-slab:'Roboto Slab Variable','Roboto Slab',Georgia,serif;--font-text:'Roboto Variable',Roboto,'Helvetica Neue',Arial,sans-serif;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-cards{list-style:none;margin:0;padding:0;width:12rem;font-family:var(--font-text);color:var(--navy)}.ds-card{position:relative}.ds-photo{aspect-ratio:4/5;background:var(--cyan-wash);margin-bottom:1rem}.ds-initials{display:grid;place-items:center;height:100%;font-family:var(--font-slab);font-weight:700;font-size:2.5rem;color:var(--cyan-ink)}.ds-name{margin:0;font-family:var(--font-slab);font-weight:700;font-size:1.125rem;line-height:1.25}.ds-name a{color:inherit;text-decoration:none}.ds-name a::after{content:'';position:absolute;inset:0}.ds-card:hover .ds-name a{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--cyan);text-underline-offset:.2em}.ds-card:has(a:focus-visible){outline:3px solid var(--navy);outline-offset:6px}.ds-name a:focus-visible{outline:none}.ds-card:active .ds-name a{text-decoration-color:var(--cyan-ink)}.ds-position{margin:.25rem 0 0;font-size:.9375rem;font-weight:500}.ds-meta{margin:.5rem 0 0;font-size:.875rem;line-height:1.5;color:var(--navy-muted)}.ds-meta b{font-family:var(--font-slab);color:var(--cyan-ink)}"
+    },
+    {
+      "name": "Filter Button",
+      "kind": "button",
+      "refersTo": "filter-button",
+      "description": "Square toggle for area filters; wash on hover, cyan fill when pressed.",
+      "html": "<div class=\"ds-filter\"><button aria-pressed=\"true\">All</button><button aria-pressed=\"false\"><b>1</b> Network</button><button aria-pressed=\"false\"><b>3</b> Cryptography</button></div>",
+      "css": ":host{--cyan:#00a6d6;--cyan-ink:#007ba3;--cyan-wash:#e5f6fb;--navy:#0c2340;--navy-soft:#0c2340cc;--navy-muted:#3d4f66;--rule:#0c234024;--paper:#ffffff;--font-slab:'Roboto Slab Variable','Roboto Slab',Georgia,serif;--font-text:'Roboto Variable',Roboto,'Helvetica Neue',Arial,sans-serif;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-filter{display:flex;flex-wrap:wrap;gap:.5rem}.ds-filter button{font-family:var(--font-text);font-size:.9375rem;font-weight:500;color:var(--navy);background:var(--paper);border:1px solid var(--navy);border-radius:0;padding:.4rem .85rem;cursor:pointer;transition:background-color .2s var(--ease-out),color .2s var(--ease-out)}.ds-filter button b{font-family:var(--font-slab);color:var(--cyan-ink)}.ds-filter button:hover{background:var(--cyan-wash)}.ds-filter button:focus-visible{outline:3px solid var(--navy);outline-offset:3px}.ds-filter button:active{background:var(--cyan-wash)}.ds-filter button[aria-pressed=true]{background:var(--cyan);border-color:var(--cyan)}.ds-filter button[aria-pressed=true] b{color:var(--navy)}"
+    },
+    {
+      "name": "Select",
+      "kind": "input",
+      "refersTo": "select",
+      "description": "Square native select for the publications member filter.",
+      "html": "<label class=\"ds-field\"><span>Show papers by</span><select><option>Everyone</option><option>Lilika Markatou</option></select></label>",
+      "css": ":host{--cyan:#00a6d6;--cyan-ink:#007ba3;--cyan-wash:#e5f6fb;--navy:#0c2340;--navy-soft:#0c2340cc;--navy-muted:#3d4f66;--rule:#0c234024;--paper:#ffffff;--font-slab:'Roboto Slab Variable','Roboto Slab',Georgia,serif;--font-text:'Roboto Variable',Roboto,'Helvetica Neue',Arial,sans-serif;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-field{display:flex;align-items:center;gap:1rem;font-family:var(--font-text);color:var(--navy)}.ds-field span{font-weight:500}.ds-field select{appearance:none;font:inherit;color:var(--navy);background:var(--paper) url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%230c2340' stroke-width='1.75'/%3E%3C/svg%3E\") no-repeat right .75rem center;border:1px solid var(--navy);border-radius:0;padding:.45rem 2.5rem .45rem .75rem;min-width:16rem;cursor:pointer}.ds-field select:hover{background-color:var(--cyan-wash)}.ds-field select:focus-visible{outline:3px solid var(--navy);outline-offset:3px}.ds-field select:active{border-color:var(--cyan-ink)}"
+    },
+    {
+      "name": "Topic Chip",
+      "kind": "chip",
+      "refersTo": "topic-chip",
+      "description": "Non-interactive topic label on cyan wash.",
+      "html": "<ul class=\"ds-topics\"><li>Network telescopes</li><li>Honeypots</li><li>DNS security</li></ul>",
+      "css": ":host{--cyan:#00a6d6;--cyan-ink:#007ba3;--cyan-wash:#e5f6fb;--navy:#0c2340;--navy-soft:#0c2340cc;--navy-muted:#3d4f66;--rule:#0c234024;--paper:#ffffff;--font-slab:'Roboto Slab Variable','Roboto Slab',Georgia,serif;--font-text:'Roboto Variable',Roboto,'Helvetica Neue',Arial,sans-serif;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-topics{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem;font-family:var(--font-text);color:var(--navy)}.ds-topics li{font-size:.875rem;padding:.2rem .6rem;background:var(--cyan-wash)}"
+    },
+    {
+      "name": "Publication Entry",
+      "kind": "custom",
+      "refersTo": "pub-entry",
+      "description": "Hairline-ruled paper row grouped under a cyan-square venue heading.",
+      "html": "<h3 class=\"ds-venue\">USENIX Security <span>4</span></h3><ol class=\"ds-pubs\"><li><p class=\"ds-pt\"><a href=\"#\">Measuring scanning at Internet scale</a></p><p class=\"ds-au\"><strong>H. Griffioen</strong>, A. Author, <strong>G. Smaragdakis</strong></p><p class=\"ds-pm\">2026</p></li></ol>",
+      "css": ":host{--cyan:#00a6d6;--cyan-ink:#007ba3;--cyan-wash:#e5f6fb;--navy:#0c2340;--navy-soft:#0c2340cc;--navy-muted:#3d4f66;--rule:#0c234024;--paper:#ffffff;--font-slab:'Roboto Slab Variable','Roboto Slab',Georgia,serif;--font-text:'Roboto Variable',Roboto,'Helvetica Neue',Arial,sans-serif;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-venue{display:flex;align-items:baseline;gap:.5rem;margin:0 0 1rem;font-family:var(--font-slab);font-weight:700;font-size:1.25rem;color:var(--navy)}.ds-venue::before{content:'';width:.6rem;height:.6rem;background:var(--cyan);flex:none;transform:translateY(-.1rem)}.ds-venue span{font-family:var(--font-text);font-weight:400}.ds-pubs{list-style:none;margin:0;padding:0;font-family:var(--font-text);color:var(--navy)}.ds-pubs li{padding:1rem 0;border-top:1px solid var(--rule)}.ds-pubs li:first-child{border-top:0;padding-top:0}.ds-pubs p{margin:0}.ds-pt{font-weight:500;line-height:1.4}.ds-pt a{color:inherit;text-decoration-color:var(--rule);text-underline-offset:.2em}.ds-pt a:hover{text-decoration-color:var(--cyan);text-decoration-thickness:2px}.ds-pt a:focus-visible{outline:3px solid var(--navy);outline-offset:3px}.ds-au{margin-top:.25rem!important;font-size:.9375rem;line-height:1.5;color:var(--navy-soft)}.ds-au strong{font-weight:600;color:var(--navy)}.ds-pm{margin-top:.25rem!important;font-size:.875rem;color:var(--navy-muted);font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Data Table",
+      "kind": "custom",
+      "refersTo": "data-table",
+      "description": "Teaching table: Code, Course, Quarter, Taught by, Area.",
+      "html": "<table class=\"ds-table\"><thead><tr><th>Code</th><th>Course</th><th>Quarter</th><th>Taught by</th><th>Area</th></tr></thead><tbody><tr><td class=\"ds-code\">CS4150</td><td><a href=\"#\">Systems Security</a></td><td>Q1</td><td class=\"ds-who\">Alexios Voulimeneas</td><td><span class=\"ds-num\">2</span></td></tr></tbody></table>",
+      "css": ":host{--cyan:#00a6d6;--cyan-ink:#007ba3;--cyan-wash:#e5f6fb;--navy:#0c2340;--navy-soft:#0c2340cc;--navy-muted:#3d4f66;--rule:#0c234024;--paper:#ffffff;--font-slab:'Roboto Slab Variable','Roboto Slab',Georgia,serif;--font-text:'Roboto Variable',Roboto,'Helvetica Neue',Arial,sans-serif;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-table{width:100%;border-collapse:collapse;font-family:var(--font-text);font-size:1rem;color:var(--navy);font-variant-numeric:tabular-nums}.ds-table th{text-align:left;font-size:.8125rem;font-weight:500;color:var(--navy-muted);padding:0 1rem .5rem 0;border-bottom:1px solid var(--navy)}.ds-table td{padding:.7rem 1rem .7rem 0;border-bottom:1px solid var(--rule);vertical-align:baseline}.ds-code{font-weight:500;white-space:nowrap}.ds-who{font-size:.9375rem;color:var(--navy-soft)}.ds-table a{color:var(--cyan-ink);text-underline-offset:.2em}.ds-table a:hover{text-decoration-thickness:2px}.ds-table a:focus-visible{outline:3px solid var(--navy);outline-offset:3px}.ds-num{font-family:var(--font-slab);font-weight:700;color:var(--cyan-ink)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Delft Slide, Made Permanent",
+    "overview": "Every page is a TU Delft presentation slide held still. One solid field of TU Delft cyan carries the site name, the page title and the claim in white type, exactly as tudelft.nl does; beside it, on white, everything else is a calm list: numbered areas, people, papers, courses, separated by navy hairlines. The cyan field is a material, not an accent: it fills a third of the desktop viewport top to bottom and becomes the top block on phones. The page title in that field changes like a slide when you navigate; nothing else moves much.\n\nThe system refuses the photo hero over a card grid that every lab site ships, and it refuses the three things this audience reads as unserious: hacker clichés (terminals, padlocks, binary rain), startup marketing (gradients, CTA-heavy copy), and art that slows scanning. It must also never collapse into the generic university CMS template; the full-height cyan field and the numerals 1, 2, 3 are what keep it recognisably its own while staying inside the TU Delft family.\n\nReading is the job. Type is Roboto Slab bold for anything that names something (titles, area numerals, person names in lists) and Roboto for everything you read. Density is moderate, rhythm is an 8px module, corners are square.",
+    "keyCharacteristics": [
+      "One full-height TU Delft cyan field per page with white type; white reading column beside it.",
+      "Numerals 1, 2, 3 (white on the cyan field, Cyan Ink on white) identify Network Security, System Security and Cryptography everywhere on the site.",
+      "Lists over cards: hairline-ruled rows for areas, papers, courses and contacts.",
+      "Roboto Slab bold names things; Roboto reads.",
+      "Square corners, no shadows, no gradients."
+    ],
+    "rules": [
+      {
+        "name": "The Delft Field Rule",
+        "body": "The panel is a full Delft Cyan field with all type in white, as on tudelft.nl. No second colour of type on it; the only non-white mark in the panel is the navy focus ring.",
+        "section": "colors"
+      },
+      {
+        "name": "The Cyan On White Rule",
+        "body": "On white, Delft Cyan only fills (a 3px underline, a pressed button, a 0.6rem square) and is never text. Cyan that must be read on white is Cyan Ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Slab Names Rule",
+        "body": "Roboto Slab bold is reserved for things with a name: page titles, area titles and numerals, section heads, venues, people in lists. Never set a paragraph or a button label in slab.",
+        "section": "typography"
+      },
+      {
+        "name": "The Numbered List Rule",
+        "body": "Content on the white side is a list of rows separated by hairlines, not a grid of boxed cards. Portrait grids are the only grid, and their cards carry no border or background.",
+        "section": "layout"
+      },
+      {
+        "name": "The Paper Slide Rule",
+        "body": "No `box-shadow`, no blur, no gradient fills. If something needs to stand apart, give it a rule or a cyan field.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** set all panel text in white (#ffffff) on Delft Cyan (#00a6d6), as on tudelft.nl, and keep it large: Intro size or bigger, with only short lines at Small or Label.",
+      "**Do** use Cyan Ink (#007ba3) for any cyan text, link or numeral on white.",
+      "**Do** mark the three areas with their slab numerals 1, 2, 3 wherever an area is named: Cyan Ink on white (rows, cards, filters, tables, pagers), white on the cyan panel.",
+      "**Do** separate list rows with 1px Hairline (#0c234024) and open sections with a 1px Delft Navy rule.",
+      "**Do** keep corners square (0px) and surfaces flat.",
+      "**Do** keep reading text to a 68ch measure and the panel claim to 34ch.",
+      "**Do** keep focus visible: 3px Delft Navy outline, 3px offset on white (6px around person cards); 3px Delft Navy in the cyan panel too."
+    ],
+    "donts": [
+      "**Don't** use Delft Cyan (#00a6d6) as text on white; it fails at 2.8:1.",
+      "**Don't** put running paragraphs in the cyan panel; white on cyan is 2.8:1, so the panel holds only the title, the claim and short lines (brand, proof line, venue index).",
+      "**Don't** mix type colours in the panel (no navy or Cyan Ink text on the cyan field); it is white type on cyan.",
+      "**Don't** add hacker clichés (terminals, padlocks, hoodies, binary rain), startup marketing (gradients, CTA-heavy copy), or decorative art that slows scanning.",
+      "**Don't** ship a photo hero over a grid of boxed cards, or anything that reads as the generic university CMS template.",
+      "**Don't** add shadows, blurs, gradients or rounded corners.",
+      "**Don't** set paragraphs, buttons or metadata in Roboto Slab."
+    ]
+  }
+}

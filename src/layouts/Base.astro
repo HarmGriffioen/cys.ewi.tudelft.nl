@@ -1,0 +1,417 @@
+---
+/**
+ * Site frame: a TU Delft cyan panel on the left that carries the page title,
+ * and a white reading column on the right with navigation, content and footer.
+ * On narrow screens the panel becomes a block under the navigation.
+ */
+import '@fontsource-variable/roboto-slab';
+import '@fontsource-variable/roboto';
+import '../styles/global.css';
+import { site, nav } from '../data/site';
+import pubs from '../data/publications.json';
+
+interface Props {
+  /** Browser tab title; the group name is appended. Omit on the home page. */
+  title?: string;
+  /** Large title in the cyan panel. */
+  heading: string;
+  /** One or two sentences under the panel title. */
+  intro?: string;
+  description?: string;
+  /** Large area numeral set above the panel title (research area pages). */
+  numeral?: number;
+}
+
+const { title, heading, intro, description, numeral } = Astro.props;
+const docTitle = title ? `${title} · ${site.name}` : site.name;
+/** Split "Cyber Security @ TU Delft" so the "@ TU Delft" part can carry the cyan accent. */
+const splitName = (s: string) => {
+  const i = s.indexOf(' @ ');
+  return i < 0 ? [s, ''] : [s.slice(0, i), s.slice(i + 1)];
+};
+const [headMain, headAccent] = splitName(heading);
+const [nameMain, nameAccent] = splitName(site.name);
+const path = Astro.url.pathname;
+const isHome = path === '/';
+const updated = new Date(pubs.generatedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{docTitle}</title>
+    <meta name="description" content={description ?? intro ?? site.mission} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={new URL(path, site.url)} />
+    <meta property="og:title" content={docTitle} />
+    <meta property="og:description" content={description ?? intro ?? site.mission} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#00a6d6" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="frame">
+      <nav class="topnav" aria-label="Main">
+        <ul>
+          {
+            nav.map((item) => (
+              <li>
+                <a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <header class="panel">
+        <div class="panel-inner">
+          {
+            isHome ? (
+              <a class="brand" href="https://www.tudelft.nl/en/">
+                <span class="brand-inst">Delft University of Technology</span>
+              </a>
+            ) : (
+              <a class="brand" href="/" aria-label={`${site.name}, home`}>
+                <span class="brand-inst">
+                  {nameMain} <span class="accent">{nameAccent}</span>
+                </span>
+              </a>
+            )
+          }
+          <div class="panel-title">
+            {numeral !== undefined && <p class="numeral" aria-hidden="true">{numeral}</p>}
+            <h1>
+              {headMain}
+              {headAccent && (
+                <>
+                  {' '}
+                  <span class="accent">{headAccent}</span>
+                </>
+              )}
+            </h1>
+            {intro && <p class="intro">{intro}</p>}
+            <slot name="panel" />
+          </div>
+          {isHome && <p class="unit">{site.unit.join(' · ')}</p>}
+        </div>
+      </header>
+
+      <main id="main" tabindex="-1">
+        <slot />
+      </main>
+
+      <footer class="footer">
+        <div class="footer-grid">
+          <div>
+            <p class="footer-name">{site.name}</p>
+            <p>{site.unit[0]}<br />{site.unit[1]}<br />Delft University of Technology</p>
+          </div>
+          <address>
+            {site.address.building}<br />{site.address.street}<br />{site.address.city}<br />{site.address.country}
+          </address>
+          <ul>
+            {site.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          </ul>
+        </div>
+        <p class="meta">Publication lists come from ORCID and OpenAlex, last updated {updated}.</p>
+      </footer>
+    </div>
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    left: var(--s2);
+    top: -4rem;
+    z-index: 10;
+    padding: var(--s1) var(--s2);
+    background: var(--navy);
+    color: #fff;
+    font-weight: 500;
+  }
+
+  .skip:focus {
+    top: var(--s2);
+  }
+
+  .frame {
+    display: grid;
+    grid-template-columns: minmax(22rem, 38%) minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      'panel nav'
+      'panel main'
+      'panel footer';
+    min-height: 100vh;
+  }
+
+  /* Cyan panel */
+  .panel {
+    grid-area: panel;
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    background: var(--cyan);
+    color: #fff;
+    view-transition-name: panel;
+    scrollbar-color: #ffffff99 transparent;
+  }
+
+  .panel-inner {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    padding: var(--s5) clamp(var(--s4), 4vw, var(--s6));
+  }
+
+  .brand {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    align-self: flex-start;
+    text-decoration: none;
+    view-transition-name: brand;
+  }
+
+  .brand-inst {
+    font-family: var(--font-slab);
+    font-weight: 700;
+    font-size: 1.375rem;
+    line-height: 1.15;
+  }
+
+  .brand:hover .brand-inst {
+    text-decoration: underline;
+    text-decoration-color: #fff;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  .accent {
+    color: inherit;
+  }
+
+  .panel :global(a) {
+    text-decoration-color: #ffffffb3;
+  }
+
+  .panel :global(a:hover) {
+    text-decoration-color: #fff;
+  }
+
+  /* Navy focus ring: white on cyan is too faint to see. */
+  .panel :global(:focus-visible) {
+    outline-color: var(--navy);
+  }
+
+  .panel-title {
+    margin-top: auto;
+    padding-top: var(--s6);
+    view-transition-name: panel-title;
+  }
+
+  .numeral {
+    color: #fff;
+    font-family: var(--font-slab);
+    font-weight: 700;
+    font-size: clamp(5rem, 9vw, 8.5rem);
+    line-height: 0.85;
+    letter-spacing: -0.03em;
+    margin-bottom: var(--s3);
+  }
+
+  .panel h1 {
+    font-size: clamp(2.5rem, 4.4vw, 4.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+  }
+
+  .intro {
+    margin-top: var(--s3);
+    font-size: clamp(1.125rem, 1.45vw, 1.3125rem);
+    line-height: 1.5;
+    max-width: 34ch;
+  }
+
+  .unit {
+    margin-top: var(--s5);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    max-width: 40ch;
+    color: #fff;
+  }
+
+  /* Navigation */
+  .topnav {
+    grid-area: nav;
+    padding: var(--s5) clamp(var(--s4), 5vw, var(--s6)) 0;
+  }
+
+  .topnav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--s1) var(--s4);
+    list-style: none;
+  }
+
+  .topnav a {
+    display: inline-block;
+    padding: 0.25rem 0;
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 3px solid transparent;
+    transition: border-color 0.2s var(--ease-out);
+  }
+
+  .topnav a:hover {
+    border-bottom-color: var(--rule);
+  }
+
+  .topnav a[aria-current='page'] {
+    border-bottom-color: var(--cyan);
+  }
+
+  main {
+    grid-area: main;
+    padding: var(--s6) clamp(var(--s4), 5vw, var(--s6)) var(--s7);
+    max-width: 66rem;
+    width: 100%;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  /* Footer */
+  .footer {
+    grid-area: footer;
+    margin: 0 clamp(var(--s4), 5vw, var(--s6));
+    padding: var(--s4) 0 var(--s5);
+    border-top: 1px solid var(--navy);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    max-width: 58rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: var(--s3) var(--s4);
+    margin-bottom: var(--s4);
+  }
+
+  .footer-name {
+    font-family: var(--font-slab);
+    font-weight: 700;
+  }
+
+  .footer address {
+    font-style: normal;
+  }
+
+  .footer ul {
+    list-style: none;
+  }
+
+  .footer li + li {
+    margin-top: 0.25rem;
+  }
+
+  .footer a {
+    color: var(--cyan-ink);
+  }
+
+  @media (max-width: 60rem) {
+    .frame {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr auto;
+      grid-template-areas: 'nav' 'panel' 'main' 'footer';
+    }
+
+    .panel {
+      position: static;
+      height: auto;
+      overflow: visible;
+    }
+
+    .panel-inner {
+      padding: var(--s3) var(--s3) var(--s4);
+    }
+
+    .panel-title {
+      padding-top: var(--s4);
+    }
+
+    .unit {
+      display: none;
+    }
+
+    .topnav {
+      padding: var(--s2) var(--s3);
+    }
+
+    .topnav ul {
+      flex-wrap: nowrap;
+      justify-content: space-between;
+      gap: 0 0.875rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .topnav a {
+      font-size: 0.875rem;
+      white-space: nowrap;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    main {
+      padding: var(--s5) var(--s3) var(--s6);
+    }
+
+    .footer {
+      margin: 0 var(--s3);
+    }
+  }
+</style>
+
+<style is:global>
+  /* The page title changes like a slide: old title lifts away, new one rises in. */
+  ::view-transition-old(panel-title) {
+    animation: 180ms ease-in both title-out;
+  }
+
+  ::view-transition-new(panel-title) {
+    animation: 420ms var(--ease-out) 60ms both title-in;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 200ms;
+  }
+
+  @keyframes title-out {
+    to {
+      opacity: 0;
+      transform: translateY(-0.75rem);
+    }
+  }
+
+  @keyframes title-in {
+    from {
+      opacity: 0;
+      transform: translateY(1.25rem);
+    }
+  }
+</style>

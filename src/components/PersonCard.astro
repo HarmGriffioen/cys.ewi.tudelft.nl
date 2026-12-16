@@ -1,0 +1,169 @@
+---
+import { Image } from 'astro:assets';
+import { personHref, type Person } from '../lib/data';
+
+interface Props {
+  person: Person;
+  /** Names of supervisors, already resolved. */
+  supervisors?: string[];
+  /** Area numbers and titles for the label line. */
+  areaLabels?: { number: number; title: string; key: string }[];
+  size?: 'large' | 'small';
+}
+
+const { person, supervisors = [], areaLabels = [], size = 'small' } = Astro.props;
+const { name, position, topic, photo, note } = person.data;
+const href = personHref(person);
+const external = href && !href.startsWith('/');
+const areaKeys = person.data.areas.join(' ');
+---
+
+<li class:list={['card', size]} data-areas={areaKeys}>
+  <div class="photo">
+    {
+      photo ? (
+        <Image
+          src={photo}
+          alt=""
+          widths={size === 'large' ? [240, 360, 480] : [180, 270, 360]}
+          sizes={size === 'large' ? '(max-width: 40rem) 50vw, 16rem' : '(max-width: 40rem) 45vw, 12rem'}
+          loading="lazy"
+        />
+      ) : (
+        <span class="initials" aria-hidden="true">
+          {name
+            .split(' ')
+            .map((n) => n[0])
+            .slice(0, 2)
+            .join('')}
+        </span>
+      )
+    }
+  </div>
+  <h3 class="name">
+    {
+      href ? (
+        <a href={href} rel={external ? 'external' : undefined}>
+          {name}
+        </a>
+      ) : (
+        name
+      )
+    }
+  </h3>
+  <p class="position">{position}</p>
+  {note && <p class="note">{note}</p>}
+  {topic && <p class="topic">{topic}</p>}
+  {
+    (areaLabels.length > 0 || supervisors.length > 0) && (
+      <p class="meta">
+        {areaLabels.map((a, i) => (
+          <>
+            {i > 0 && ', '}
+            <span class="area-tag">
+              <b>{a.number}</b> {a.title}
+            </span>
+          </>
+        ))}
+        {areaLabels.length > 0 && supervisors.length > 0 && <br />}
+        {supervisors.length > 0 && <>With {supervisors.join(' and ')}</>}
+      </p>
+    )
+  }
+</li>
+
+<style>
+  .card {
+    list-style: none;
+    position: relative;
+    transition:
+      opacity 0.35s var(--ease-out),
+      filter 0.35s var(--ease-out);
+  }
+
+  .photo {
+    aspect-ratio: 4 / 5;
+    background: var(--cyan-wash);
+    overflow: hidden;
+    margin-bottom: var(--s2);
+  }
+
+  .photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 22%;
+  }
+
+  .initials {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    font-family: var(--font-slab);
+    font-weight: 700;
+    font-size: 2.5rem;
+    color: var(--cyan-ink);
+  }
+
+  .name {
+    font-size: 1.125rem;
+    line-height: 1.25;
+  }
+
+  .large .name {
+    font-size: 1.3125rem;
+  }
+
+  .name a {
+    text-decoration: none;
+  }
+
+  /* The whole card is the link target; the name carries the accessible text. */
+  .name a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .card:has(a):hover .name a {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--cyan);
+  }
+
+  .card:has(a:focus-visible) {
+    outline: 3px solid var(--navy);
+    outline-offset: 6px;
+  }
+
+  .name a:focus-visible {
+    outline: none;
+  }
+
+  .position {
+    margin-top: 0.25rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  .note {
+    font-size: 0.875rem;
+    color: var(--navy-muted);
+  }
+
+  .topic {
+    margin-top: var(--s1);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--navy-soft);
+  }
+
+  .meta {
+    margin-top: var(--s1);
+  }
+
+  .area-tag b {
+    font-family: var(--font-slab);
+    color: var(--cyan-ink);
+  }
+</style>

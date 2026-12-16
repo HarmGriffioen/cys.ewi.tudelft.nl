@@ -1,0 +1,113 @@
+---
+import type { Publication } from '../lib/data';
+
+interface Props {
+  pubs: Publication[];
+  /** Returns a member slug when an author string is one of ours. */
+  isMember: (author: string) => string | undefined;
+  /** Show the venue on each line (when the list is not grouped by venue). */
+  showVenue?: boolean;
+  /** Max authors before "et al." */
+  maxAuthors?: number;
+}
+
+const { pubs, isMember, showVenue = false, maxAuthors = 8 } = Astro.props;
+---
+
+<ol class="pubs">
+  {
+    pubs.map((p) => {
+      const authors = p.authors.slice(0, maxAuthors);
+      const more = p.authors.length - authors.length;
+      return (
+        <li class="pub" data-members={p.members.join(' ')} data-year={p.year}>
+          <p class="title">{p.url ? <a href={p.url}>{p.title}</a> : p.title}</p>
+          {authors.length > 0 && (
+            <p class="authors">
+              {authors.map((a, i) => {
+                const name = isMember(a) ? <strong>{a}</strong> : a;
+                const last = i === authors.length - 1;
+                return (
+                  <>
+                    {i > 0 && ', '}
+                    {last && more > 0 ? (
+                      <span class="nowrap">
+                        {name} and {more} more
+                      </span>
+                    ) : (
+                      name
+                    )}
+                  </>
+                );
+              })}
+            </p>
+          )}
+          <p class="meta">
+            {showVenue && (
+              <>
+                <span class="venue">{p.venue}</span>{' · '}
+              </>
+            )}
+            {p.year}
+          </p>
+        </li>
+      );
+    })
+  }
+</ol>
+
+<style>
+  .pubs {
+    list-style: none;
+  }
+
+  .pub {
+    padding: var(--s2) 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .pub:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .title {
+    font-weight: 500;
+    line-height: 1.4;
+    max-width: var(--measure);
+  }
+
+  .title a {
+    text-decoration-color: var(--rule);
+  }
+
+  .title a:hover {
+    text-decoration-color: var(--cyan);
+  }
+
+  .authors {
+    margin-top: 0.25rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--navy-soft);
+    max-width: var(--measure);
+  }
+
+  .authors strong {
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .meta {
+    margin-top: 0.25rem;
+  }
+
+  .nowrap {
+    white-space: nowrap;
+  }
+
+  .venue {
+    font-weight: 500;
+    color: var(--navy);
+  }
+</style>

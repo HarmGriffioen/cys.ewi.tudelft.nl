@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import AreaRows from '../../components/AreaRows.astro';
+import { getAreas, getPeople } from '../../lib/data';
+
+const areas = await getAreas();
+const faculty = (await getPeople()).filter((p) => p.data.role === 'faculty');
+---
+
+<Base
+  title="Research"
+  heading="Research"
+  intro="Three areas, one group. Most projects cross the lines between them: measurement feeds system defenses, and both depend on sound cryptography."
+>
+  <AreaRows areas={areas} faculty={faculty} showTopics />
+</Base>

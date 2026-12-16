@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { nav } from '../data/site';
+---
+
+<Base title="Page not found" heading="Page not found" intro="This address does not exist on the group site. It may have moved when the site was rebuilt.">
+  <div class="prose">
+    <p>Try one of these instead:</p>
+    <ul>
+      <li><a href="/">Home</a></li>
+      {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+    </ul>
+  </div>
+</Base>

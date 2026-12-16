@@ -1,0 +1,96 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import AreaRows from '../components/AreaRows.astro';
+import PubList from '../components/PubList.astro';
+import { site } from '../data/site';
+import { getAreas, getPeople, makeMemberMatcher, publications } from '../lib/data';
+
+const areas = await getAreas();
+const people = await getPeople();
+const faculty = people.filter((p) => p.data.role === 'faculty');
+const isMember = makeMemberMatcher(people);
+
+const recent = publications.filter((p) => p.tier <= 2).slice(0, 5);
+
+const count = (role: string) => people.filter((p) => p.data.role === role).length;
+const researchers = people.filter((p) => p.data.role !== 'support');
+---
+
+<Base heading={site.name} intro={site.mission}>
+  <p slot="panel" class="proof">
+    Organizers of ACM CCS 2026 in The Hague. We publish at <a href="/publications/">IEEE S&amp;P, USENIX Security,
+    ACM CCS, NDSS and IMC</a>.
+  </p>
+  <h2 class="visually-hidden">Research areas</h2>
+  <AreaRows areas={areas} faculty={faculty} level="h3" />
+
+  <section class="section" aria-labelledby="recent">
+    <div class="section-head">
+      <h2 id="recent">Recent papers</h2>
+      <a href="/publications/">All publications by venue</a>
+    </div>
+    <PubList pubs={recent} isMember={isMember} showVenue />
+  </section>
+
+  <section class="section" aria-labelledby="people">
+    <div class="section-head">
+      <h2 id="people">People</h2>
+      <a href="/people/">Everyone in the group</a>
+    </div>
+    <p class="headcount">
+      {count('faculty')} faculty, {count('postdoc')} postdoctoral researchers and {count('phd')} PhD candidates.
+    </p>
+    <a class="faces" href="/people/" aria-label="See all people in the group">
+      {
+        researchers.map((p) =>
+          p.data.photo ? (
+            <Image src={p.data.photo} alt="" widths={[64, 128]} sizes="64px" loading="lazy" />
+          ) : (
+            <span class="face-empty" aria-hidden="true" />
+          ),
+        )
+      }
+    </a>
+  </section>
+</Base>
+
+<style>
+  .proof {
+    margin-top: var(--s3);
+    padding-top: var(--s2);
+    border-top: 1px solid #ffffff80;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    max-width: 38ch;
+  }
+
+  .proof a {
+    font-weight: 500;
+  }
+
+  .headcount {
+    margin-bottom: var(--s3);
+  }
+
+  .faces {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(3.5rem, 1fr));
+    gap: 4px;
+    max-width: 44rem;
+  }
+
+  .faces img,
+  .face-empty {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: 50% 22%;
+    background: var(--cyan-wash);
+    transition: transform 0.3s var(--ease-out);
+  }
+
+  .faces:hover img {
+    transform: scale(0.96);
+  }
+</style>

@@ -1,0 +1,148 @@
+---
+import { personHref, type Area, type Person } from '../lib/data';
+
+interface Props {
+  areas: Area[];
+  faculty: Person[];
+  /** Heading level for area titles. */
+  level?: 'h2' | 'h3';
+  /** List each area's topics under the summary. */
+  showTopics?: boolean;
+}
+
+const { areas, faculty, level = 'h2', showTopics = false } = Astro.props;
+const Heading = level;
+---
+
+<ol class="rows">
+  {
+    areas.map((area) => {
+      const people = faculty.filter((p) => p.data.areas.includes(area.id as never));
+      return (
+        <li class="row">
+          <span class="num" aria-hidden="true">
+            {area.data.number}
+          </span>
+          <div>
+            <Heading class="title">
+              <a href={`/research/${area.id}/`}>{area.data.title}</a>
+            </Heading>
+            <p class="summary">{area.data.summary}</p>
+            {showTopics && area.data.topics.length > 0 && (
+              <ul class="topics">
+                {area.data.topics.map((t) => (
+                  <li>{t.name}</li>
+                ))}
+              </ul>
+            )}
+            <p class="who">
+              {people.map((p, i) => {
+                const href = personHref(p);
+                return (
+                  <>
+                    {i > 0 && <span class="sep"> · </span>}
+                    {href ? <a href={href}>{p.data.name}</a> : p.data.name}
+                  </>
+                );
+              })}
+            </p>
+          </div>
+        </li>
+      );
+    })
+  }
+</ol>
+
+<style>
+  .rows {
+    list-style: none;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    padding: var(--s4) 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .row:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .num {
+    font-family: var(--font-slab);
+    font-weight: 700;
+    font-size: 2.75rem;
+    line-height: 0.95;
+    color: var(--cyan-ink);
+  }
+
+  .title {
+    font-size: clamp(1.5rem, 2.2vw, 1.875rem);
+  }
+
+  .title a {
+    text-decoration: none;
+    background-image: linear-gradient(var(--cyan), var(--cyan));
+    background-size: 0% 3px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.35s var(--ease-out);
+  }
+
+  .title a:hover,
+  .title a:focus-visible {
+    background-size: 100% 3px;
+  }
+
+  .summary {
+    margin-top: var(--s1);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    color: var(--navy-soft);
+    max-width: 58ch;
+  }
+
+  .topics {
+    margin-top: var(--s2);
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s1);
+  }
+
+  .topics li {
+    font-size: 0.875rem;
+    padding: 0.2rem 0.6rem;
+    background: var(--cyan-wash);
+  }
+
+  .who {
+    margin-top: var(--s2);
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  .who a {
+    text-decoration-color: var(--rule);
+  }
+
+  .who a:hover {
+    text-decoration-color: var(--cyan);
+  }
+
+  .sep {
+    color: var(--navy-muted);
+  }
+
+  @media (max-width: 40rem) {
+    .row {
+      grid-template-columns: 3rem minmax(0, 1fr);
+    }
+
+    .num {
+      font-size: 2rem;
+    }
+  }
+</style>

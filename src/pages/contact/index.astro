@@ -1,0 +1,113 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+import { getAreas, getPeople, personHref } from '../../lib/data';
+
+const areas = await getAreas();
+const faculty = (await getPeople()).filter((p) => p.data.role === 'faculty' && p.data.email);
+const areaTitle = (keys: string[]) =>
+  keys.length ? keys.map((k) => areas.find((a) => a.id === k)?.data.title).join(', ') : 'Across areas';
+---
+
+<Base
+  title="Contact"
+  heading="Contact"
+  intro="For research, collaboration, theses or press, write to the faculty member whose work is closest to your question."
+>
+  <section aria-labelledby="who">
+    <div class="section-head">
+      <h2 id="who">Faculty</h2>
+    </div>
+    <ul class="people">
+      {
+        faculty.map((p) => (
+          <li>
+            <div>
+              <a class="name" href={personHref(p)}>
+                {p.data.name}
+              </a>
+              <p class="meta">
+                {p.data.position} · {areaTitle(p.data.areas)}
+              </p>
+            </div>
+            <a class="mail" href={`mailto:${p.data.email}`}>
+              {p.data.email}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="visit">
+    <div class="section-head">
+      <h2 id="visit">Visit</h2>
+    </div>
+    <div class="visit">
+      <address>
+        {site.name}<br />
+        {site.unit[0]}<br />
+        {site.institution}, {site.address.building}<br />
+        {site.address.street}<br />
+        {site.address.city}<br />
+        {site.address.country}
+      </address>
+      <p>
+        <a href={site.address.map}>Open in a map</a>
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .people {
+    list-style: none;
+  }
+
+  .people li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.25rem var(--s3);
+    padding: var(--s2) 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .people li:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .name {
+    font-family: var(--font-slab);
+    font-weight: 700;
+    font-size: 1.25rem;
+    text-decoration: none;
+  }
+
+  .name:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--cyan);
+    text-decoration-thickness: 2px;
+  }
+
+  .mail {
+    color: var(--cyan-ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .visit address {
+    font-style: normal;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+
+  .visit p {
+    margin-top: var(--s2);
+  }
+
+  .visit a {
+    color: var(--cyan-ink);
+  }
+</style>
