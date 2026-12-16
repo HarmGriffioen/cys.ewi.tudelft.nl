@@ -3,7 +3,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PersonCard from '../../components/PersonCard.astro';
 import PubList from '../../components/PubList.astro';
-import { getAreas, getPeople, inArea, makeMemberMatcher, publications, type Area } from '../../lib/data';
+import { getAreas, getPeople, inArea, makeMemberMatcher, publications, type Area, url } from '../../lib/data';
 
 export async function getStaticPaths() {
   const areas = await getAreas();
@@ -70,7 +70,7 @@ const supervisorNames = (ids: { id: string }[]) =>
   <section class="section" aria-labelledby="people">
     <div class="section-head">
       <h2 id="people">People</h2>
-      <a href="/people/">Whole group</a>
+      <a href={url('/people/')}>Whole group</a>
     </div>
     <ul class="cards">
       {
@@ -89,7 +89,7 @@ const supervisorNames = (ids: { id: string }[]) =>
       <section class="section" aria-labelledby="papers">
         <div class="section-head">
           <h2 id="papers">Recent papers</h2>
-          <a href="/publications/">All publications</a>
+          <a href={url('/publications/')}>All publications</a>
         </div>
         <PubList pubs={recent} isMember={isMember} showVenue />
       </section>
@@ -99,7 +99,7 @@ const supervisorNames = (ids: { id: string }[]) =>
   <nav class="pager" aria-label="Research areas">
     {
       prev ? (
-        <a href={`/research/${prev.id}/`} rel="prev">
+        <a href={url(`/research/${prev.id}/`)} rel="prev">
           <span class="meta">Previous area</span>
           <span class="pager-title">
             <b>{prev.data.number}</b> {prev.data.title}
@@ -111,7 +111,7 @@ const supervisorNames = (ids: { id: string }[]) =>
     }
     {
       next && (
-        <a class="next" href={`/research/${next.id}/`} rel="next">
+        <a class="next" href={url(`/research/${next.id}/`)} rel="next">
           <span class="meta">Next area</span>
           <span class="pager-title">
             <b>{next.data.number}</b> {next.data.title}

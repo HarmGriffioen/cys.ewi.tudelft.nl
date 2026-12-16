@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import AreaRows from '../components/AreaRows.astro';
 import PubList from '../components/PubList.astro';
 import { site } from '../data/site';
-import { getAreas, getPeople, makeMemberMatcher, publications } from '../lib/data';
+import { getAreas, getPeople, makeMemberMatcher, publications, url } from '../lib/data';
 
 const areas = await getAreas();
 const people = await getPeople();
@@ -20,7 +20,7 @@ const researchers = people.filter((p) => p.data.role !== 'support');
 <Base heading={site.name} intro={site.mission}>
   <p slot="panel" class="proof">
     Organizers of ACM CCS 2026 in The Hague. We publish at{' '}
-    <a href="/publications/">the top venues in security, networking, cryptography and systems</a>.
+    <a href={url('/publications/')}>the top venues in security, networking, cryptography and systems</a>.
   </p>
   <h2 class="visually-hidden">Research areas</h2>
   <AreaRows areas={areas} faculty={faculty} level="h3" />
@@ -28,7 +28,7 @@ const researchers = people.filter((p) => p.data.role !== 'support');
   <section class="section" aria-labelledby="recent">
     <div class="section-head">
       <h2 id="recent">Recent papers</h2>
-      <a href="/publications/">All publications by venue</a>
+      <a href={url('/publications/')}>All publications by venue</a>
     </div>
     <PubList pubs={recent} isMember={isMember} showVenue />
   </section>
@@ -36,12 +36,12 @@ const researchers = people.filter((p) => p.data.role !== 'support');
   <section class="section" aria-labelledby="people">
     <div class="section-head">
       <h2 id="people">People</h2>
-      <a href="/people/">Everyone in the group</a>
+      <a href={url('/people/')}>Everyone in the group</a>
     </div>
     <p class="headcount">
       {count('faculty')} faculty, {count('postdoc')} postdoctoral researchers and {count('phd')} PhD candidates.
     </p>
-    <a class="faces" href="/people/" aria-label="See all people in the group">
+    <a class="faces" href={url('/people/')} aria-label="See all people in the group">
       {
         researchers.map((p) =>
           p.data.photo ? (

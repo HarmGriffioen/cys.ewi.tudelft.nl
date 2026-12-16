@@ -1,5 +1,5 @@
 ---
-import { personHref, type Area, type Person } from '../lib/data';
+import { personHref, type Area, type Person, url } from '../lib/data';
 
 interface Props {
   areas: Area[];
@@ -25,7 +25,7 @@ const Heading = level;
           </span>
           <div>
             <Heading class="title">
-              <a href={`/research/${area.id}/`}>{area.data.title}</a>
+              <a href={url(`/research/${area.id}/`)}>{area.data.title}</a>
             </Heading>
             <p class="summary">{area.data.summary}</p>
             {showTopics && area.data.topics.length > 0 && (

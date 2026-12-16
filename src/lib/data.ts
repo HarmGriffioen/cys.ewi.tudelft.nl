@@ -49,6 +49,12 @@ export function lastName(name: string): string {
 }
 
 /** Where a person's card links to. */
+/** Prefix a site path ("/people/") with the deploy base path. Use for every internal link. */
+export function url(path: string): string {
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  return base + path;
+}
+
 export function personHref(p: Person): string | undefined {
   return p.data.homepage ?? p.data.profile;
 }

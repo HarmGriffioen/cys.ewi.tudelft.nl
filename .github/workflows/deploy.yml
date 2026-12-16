@@ -29,7 +29,13 @@ jobs:
       - run: npm ci
       # Never fails the build: keeps the committed publications.json if sources are down.
       - run: npm run pubs
+      # Gives the Pages URL: https://<user>.github.io/<repo>/ until a custom domain is set.
+      - id: pages
+        uses: actions/configure-pages@v5
       - run: npm run build
+        env:
+          SITE: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

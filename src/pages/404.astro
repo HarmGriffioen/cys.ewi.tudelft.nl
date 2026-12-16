@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/data';
 import Base from '../layouts/Base.astro';
 import { nav } from '../data/site';
 ---
@@ -7,7 +8,7 @@ import { nav } from '../data/site';
   <div class="prose">
     <p>Try one of these instead:</p>
     <ul>
-      <li><a href="/">Home</a></li>
+      <li><a href={url('/')}>Home</a></li>
       {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
     </ul>
   </div>
