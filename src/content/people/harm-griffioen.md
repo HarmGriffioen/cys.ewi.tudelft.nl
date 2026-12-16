@@ -10,4 +10,7 @@ profile: "https://www.tudelft.nl/en/eemcs/the-faculty/departments/intelligent-sy
 email: "H.J.Griffioen@tudelft.nl"
 orcid: "0009-0008-7541-3535"
 order: 3
+links:
+  - label: "Delft Threat Intelligence Lab"
+    href: "https://delftintellab.com"
 ---

@@ -32,6 +32,8 @@ const people = defineCollection({
       supervisors: z.array(reference('people')).default([]),
       /** Extra affiliation shown under the title, e.g. "Also at SIDN Labs". */
       note: z.string().optional(),
+      /** Extra links shown on the card, e.g. a lab website. */
+      links: z.array(z.object({ label: z.string(), href: z.url() })).default([]),
       /** Lower comes first within a role. */
       order: z.number().default(100),
     }),

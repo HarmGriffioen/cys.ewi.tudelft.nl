@@ -12,7 +12,7 @@ interface Props {
 }
 
 const { person, supervisors = [], areaLabels = [], size = 'small' } = Astro.props;
-const { name, position, topic, photo, note } = person.data;
+const { name, position, topic, photo, note, links } = person.data;
 const href = personHref(person);
 const external = href && !href.startsWith('/');
 const areaKeys = person.data.areas.join(' ');
@@ -54,6 +54,20 @@ const areaKeys = person.data.areas.join(' ');
   <p class="position">{position}</p>
   {note && <p class="note">{note}</p>}
   {topic && <p class="topic">{topic}</p>}
+  {
+    links.length > 0 && (
+      <p class="links">
+        {links.map((l, i) => (
+          <>
+            {i > 0 && ' · '}
+            <a href={l.href} rel="external">
+              {l.label}
+            </a>
+          </>
+        ))}
+      </p>
+    )
+  }
   {
     (areaLabels.length > 0 || supervisors.length > 0) && (
       <p class="meta">
@@ -165,5 +179,18 @@ const areaKeys = person.data.areas.join(' ');
   .area-tag b {
     font-family: var(--font-slab);
     color: var(--cyan-ink);
+  }
+
+  /* Sits above the card-wide name link so it stays clickable on its own. */
+  .links {
+    position: relative;
+    z-index: 1;
+    margin-top: var(--s2);
+    font-size: 0.875rem;
+  }
+
+  .links a {
+    color: var(--cyan-ink);
+    font-weight: 500;
   }
 </style>
