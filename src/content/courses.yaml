@@ -1,12 +1,21 @@
 # Courses taught by the group, from the TU Delft study guide (MSc Computer Science).
-# Each entry needs a unique id. "lecturers" refer to file names in src/content/people.
+# Each entry needs a unique id. "lecturers" refer to file names in src/content/people;
+# "otherLecturers" are plain names of lecturers from outside the group.
 # Check codes and lecturers against https://studyguide.tudelft.nl each academic year.
+- id: cse3220
+  code: CSE3220
+  title: Computer Security
+  level: BSc
+  areas: [systems]
+  lecturers: [harm-griffioen, alexios-voulimeneas, lilika-markatou]
 - id: cs4520
   code: CS4520
   title: Security and Cryptography
   level: MSc
   quarter: Q2
   areas: [cryptography]
+  otherLecturers: [Zekeriya Erkin]
+  lecturers: [lilika-markatou]
   thesisPrep: true
 - id: cs4150
   code: CS4150
@@ -22,6 +31,7 @@
   level: MSc
   quarter: Q3
   areas: [cryptography]
+  otherLecturers: [Zekeriya Erkin]
   lecturers: [lilika-markatou]
   thesisPrep: true
 - id: cs4430

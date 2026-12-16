@@ -5,7 +5,10 @@ import { getAreas, getPeople, personHref } from '../../lib/data';
 
 const quarterOrder = (q?: string) => (q ? Number(q.replace(/\D/g, '')) || 9 : 9);
 const courses = (await getCollection('courses')).sort(
-  (a, b) => quarterOrder(a.data.quarter) - quarterOrder(b.data.quarter) || a.data.code.localeCompare(b.data.code),
+  (a, b) =>
+    a.data.level.localeCompare(b.data.level) ||
+    quarterOrder(a.data.quarter) - quarterOrder(b.data.quarter) ||
+    a.data.code.localeCompare(b.data.code),
 );
 const areas = await getAreas();
 const areaNum = new Map(areas.map((a) => [a.id, a.data.number]));
@@ -41,6 +44,7 @@ const themeUrl = 'https://www.tudelft.nl/en/education/programmes/masters/cs/msc-
           <tr>
             <th scope="col">Code</th>
             <th scope="col">Course</th>
+            <th scope="col">Level</th>
             <th scope="col">Quarter</th>
             <th scope="col">Taught by</th>
             <th scope="col">Area</th>
@@ -52,11 +56,11 @@ const themeUrl = 'https://www.tudelft.nl/en/education/programmes/masters/cs/msc-
               <tr>
                 <td class="code">{c.data.code}</td>
                 <td>{c.data.url ? <a href={c.data.url}>{c.data.title}</a> : c.data.title}</td>
+                <td>{c.data.level}</td>
                 <td>{c.data.quarter ?? ''}</td>
                 <td class="who">
-                  {c.data.lecturers.length ? (
-                    c.data.lecturers
-                      .map((l) => byId.get(l.id)?.data.name)
+                  {c.data.lecturers.length + c.data.otherLecturers.length ? (
+                    [...c.data.otherLecturers, ...c.data.lecturers.map((l) => byId.get(l.id)?.data.name)]
                       .filter(Boolean)
                       .join(', ')
                   ) : (
@@ -84,8 +88,7 @@ const themeUrl = 'https://www.tudelft.nl/en/education/programmes/masters/cs/msc-
       </table>
     </div>
     <p class="meta legend">
-      Areas: {areas.map((a, i) => <>{i > 0 && ', '}<b>{a.data.number}</b> {a.data.title}</>)}. All courses are MSc
-      level, 5 EC. Details and schedules are in the <a href="https://studyguide.tudelft.nl/">TU Delft study guide</a>.
+      Areas: {areas.map((a, i) => <>{i > 0 && ', '}<b>{a.data.number}</b> {a.data.title}</>)}. Details and schedules are in the <a href="https://studyguide.tudelft.nl/">TU Delft study guide</a>.
     </p>
   </section>
 

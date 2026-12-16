@@ -64,6 +64,8 @@ const courses = defineCollection({
     quarter: z.string().optional(),
     areas: z.array(z.enum(AREA_KEYS)).default([]),
     lecturers: z.array(reference('people')).default([]),
+    /** Lecturers from outside the group, by name. Shown before group lecturers. */
+    otherLecturers: z.array(z.string()).default([]),
     url: z.url().optional(),
     /** Shown in the "recommended for an MSc thesis in the group" list. */
     thesisPrep: z.boolean().default(false),
