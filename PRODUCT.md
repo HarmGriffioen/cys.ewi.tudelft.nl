@@ -28,7 +28,7 @@ The public home of Cyber Security @ TU Delft, the cyber security research group 
 - Three research areas: **Network Security**, **System Security**, **Cryptography** (privacy-preserving computation).
 - Spans theory to systems: from encrypted cloud databases to OS hardening to Internet-scale measurement.
 - Internet-scale measurement is a signature: network telescopes, honeypots, botnet monitoring, DNS/.nl operations.
-- Consistent top-tier output (IEEE S&P, USENIX Security, ACM CCS, NDSS, IMC).
+- Consistent top-tier output across security, networking, cryptography and systems venues. Name fields, not a list of conferences: a list would need ten names to cover every field (user, Dec 2026).
 - Organized ACM CCS 2026 in The Hague (15-19 Nov 2026): largest edition ever, 1,450+ participants, 486 papers.
 
 ## Operating Context
