@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import NewsList from '../../components/NewsList.astro';
+import { getNews } from '../../lib/news';
+import { url } from '../../lib/data';
+
+const news = await getNews();
+const years = [...new Set(news.map((n) => n.date.getUTCFullYear()))];
+---
+
+<Base
+  title="News"
+  heading="News"
+  intro="Awards, grants, events and talks from the group."
+>
+  {
+    news.length === 0 ? (
+      <p class="empty">
+        No news yet. For our latest work, see the <a href={url('/publications/')}>publications</a>.
+      </p>
+    ) : (
+      years.map((y, i) => (
+        <section class:list={[i > 0 && 'section']} aria-labelledby={`y${y}`}>
+          <div class="section-head">
+            <h2 id={`y${y}`}>{y}</h2>
+          </div>
+          <NewsList items={news.filter((n) => n.date.getUTCFullYear() === y)} />
+        </section>
+      ))
+    )
+  }
+</Base>

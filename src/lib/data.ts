@@ -4,6 +4,7 @@ import { TIERS } from '../data/venues.mjs';
 
 export type Person = CollectionEntry<'people'>;
 export type Area = CollectionEntry<'areas'>;
+export type Alumnus = CollectionEntry<'alumni'>;
 export type AreaKey = Area['id'];
 
 export interface Publication {
@@ -38,6 +39,14 @@ export async function getPeople(): Promise<Person[]> {
   );
 }
 
+/** Former members, most recent first. */
+export async function getAlumni(): Promise<Alumnus[]> {
+  const endYear = (y?: string) => Number(y?.match(/(\d{4})\D*$/)?.[1] ?? 0);
+  return (await getCollection('alumni')).sort(
+    (a, b) => endYear(b.data.years) - endYear(a.data.years) || lastName(a.data.name).localeCompare(lastName(b.data.name)),
+  );
+}
+
 export async function getAreas(): Promise<Area[]> {
   return (await getCollection('areas')).sort((a, b) => a.data.number - b.data.number);
 }
@@ -68,24 +77,31 @@ export const pubsSince: number = pubsData.since;
 export { TIERS };
 
 /**
- * Decide whether an author string from OpenAlex/DBLP is one of our members.
+ * Decide whether an author string from OpenAlex/DBLP is one of our members or alumni.
  * Matches on last name plus first initial, accent-insensitive.
  */
-export function makeMemberMatcher(people: Person[]) {
+export function makeMemberMatcher(people: { id: string; data: { name: string; aliases?: string[] } }[]) {
   const fold = (s: string) =>
     s
       .normalize('NFKD')
       .replace(/[̀-ͯ]/g, '')
       .toLowerCase();
-  const keys = people.map((p) => {
-    const parts = fold(p.data.name).split(/\s+/);
-    return { first: parts[0][0], last: fold(lastName(p.data.name)), slug: p.id };
-  });
+  // One key per name a person publishes under. The family name is the last word
+  // ("van der Ham" must not match "van der Lubbe"), plus the first initial.
+  const keys = people.flatMap((p) =>
+    [p.data.name, ...(p.data.aliases ?? [])].map((n) => {
+      const parts = fold(n).replace(/[.,]/g, ' ').split(/\s+/).filter(Boolean);
+      // Four-word names have a two-word family name ("Gómez Moreno", "den Berg"): require both.
+      const family = parts.length > 3 ? parts.slice(-2) : parts.slice(-1);
+      return { first: parts[0][0], family, slug: p.id };
+    }),
+  );
   return (author: string): string | undefined => {
     const a = fold(author).replace(/[.,]/g, ' ');
     const tokens = a.split(/\s+/).filter(Boolean);
     for (const k of keys) {
-      if (tokens.includes(k.last) && tokens[0]?.[0] === k.first) return k.slug;
+      const tail = tokens.slice(-k.family.length);
+      if (tokens[0]?.[0] === k.first && k.family.every((w, i) => tail[i] === w)) return k.slug;
     }
     return undefined;
   };

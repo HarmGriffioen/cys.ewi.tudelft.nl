@@ -9,4 +9,5 @@ homepage: "https://andathan.github.io"
 profile: "https://www.tudelft.nl/en/eemcs/the-faculty/departments/intelligent-systems/cybersecurityeemcs/people/andreas-athanasiou"
 supervisors: [lilika-markatou]
 order: 1
+dblp: "392/3318"
 ---

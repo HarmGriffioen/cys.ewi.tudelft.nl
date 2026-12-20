@@ -8,6 +8,7 @@ Every change is one file. Open a pull request, or edit directly on GitHub.
 
 | To do this | Edit |
 |---|---|
+| Add a news item | Copy `src/content/news/_template.md` to a new file (e.g. `2027-01-ndss-paper.md`) and fill it in. The three newest also show on the home page. |
 | Add a person | Create `src/content/people/<first-last>.md` (copy an existing file) and put the photo in `src/assets/people/<first-last>.jpg`. |
 | Remove a person | Delete their `.md` file and photo. |
 | Change someone's title, topic or links | Their file in `src/content/people/`. |
@@ -40,9 +41,9 @@ The build checks every field. A typo in an area name, a broken URL, or a supervi
 
 ## Publications
 
-`npm run pubs` reads the `orcid` (and `dblp`) field of every faculty member and postdoc, fetches their works from ORCID, fills in venue and authors from OpenAlex, and writes `src/data/publications.json`. GitHub Actions runs it before every deploy and every Monday morning. If the sources are down, the last committed list is kept and the build still succeeds.
+`npm run pubs` reads the `dblp` field (a DBLP pid such as `245/4471`, else the `orcid`) of every faculty member and postdoc, fetches their papers with full author lists from DBLP's SPARQL endpoint, and writes `src/data/publications.json`. Only when DBLP is down does it fall back to ORCID with OpenAlex. GitHub Actions runs it before every deploy and every Monday morning. If the sources are down, the last committed list is kept and the build still succeeds.
 
-To fix a paper that shows up wrong, correct it at the source (your ORCID record); the site follows on the next run.
+To fix a paper that shows up wrong, correct it at the source (your DBLP record; venue headings are mapped in `src/data/venues.mjs`); the site follows on the next run.
 
 ## Local development
 

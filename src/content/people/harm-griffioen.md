@@ -13,4 +13,5 @@ order: 3
 links:
   - label: "Delft Threat Intelligence Lab"
     href: "https://delftintellab.com"
+dblp: "245/4471"
 ---

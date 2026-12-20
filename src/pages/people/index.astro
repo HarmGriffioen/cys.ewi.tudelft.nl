@@ -1,10 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PersonCard from '../../components/PersonCard.astro';
-import { getAreas, getPeople, ROLE_TITLES } from '../../lib/data';
+import { getAlumni, getAreas, getPeople, ROLE_TITLES } from '../../lib/data';
 
 const people = await getPeople();
 const areas = await getAreas();
+const alumni = await getAlumni();
+const ALUMNI_ROLE = { faculty: 'Faculty', postdoc: 'Postdoc', phd: 'PhD', emeritus: 'Emeritus', staff: 'Staff' } as const;
+const alumLine = (a: (typeof alumni)[number]) =>
+  [a.data.role && ALUMNI_ROLE[a.data.role], a.data.years].filter(Boolean).join(', ');
 const byId = new Map(people.map((p) => [p.id, p]));
 const roles = ['faculty', 'postdoc', 'phd', 'support'] as const;
 
@@ -57,6 +61,38 @@ const supervisorNames = (ids: { id: string }[]) =>
         </section>
       );
     })
+  }
+
+  {
+    alumni.length > 0 && (
+      <section class="group" aria-labelledby="alumni">
+        <div class="section-head">
+          <h2 id="alumni">Alumni</h2>
+          <span class="meta">{alumni.length}</span>
+        </div>
+        <ul class="alumni">
+          {alumni.map((a) => (
+            <li>
+              <p class="alum-name">
+                {a.data.homepage ? <a href={a.data.homepage}>{a.data.name}</a> : a.data.name}
+                {alumLine(a) && (
+                  <span class="meta">
+                    {' '}
+                    · {alumLine(a)}
+                  </span>
+                )}
+              </p>
+              {a.data.thesis && (
+                <p class="alum-thesis">
+                  {a.data.thesis.url ? <a href={a.data.thesis.url}>{a.data.thesis.title}</a> : a.data.thesis.title}
+                </p>
+              )}
+              {a.data.now && <p class="meta">Now: {a.data.now}</p>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
   }
 </Base>
 
@@ -170,5 +206,33 @@ const supervisorNames = (ids: { id: string }[]) =>
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: var(--s4) var(--s3);
     }
+  }
+
+  .alumni {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: var(--s2) var(--s5);
+  }
+
+  .alum-name {
+    margin: 0;
+    font-weight: 500;
+  }
+
+  .alum-thesis {
+    margin: var(--s1) 0 0;
+    font-size: 0.9375rem;
+    color: var(--navy-soft);
+  }
+
+  .alumni .meta {
+    margin: var(--s1) 0 0;
+  }
+
+  .alum-name .meta {
+    font-weight: 400;
   }
 </style>

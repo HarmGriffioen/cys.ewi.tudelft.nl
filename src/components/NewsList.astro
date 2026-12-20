@@ -1,0 +1,76 @@
+---
+import type { NewsEntry } from '../lib/news';
+
+interface Props {
+  items: NewsEntry[];
+}
+
+const { items } = Astro.props;
+---
+
+<ol class="news">
+  {
+    items.map((n) => (
+      <li>
+        <p class="when meta">{n.when}</p>
+        <h3>{n.link ? <a href={n.link}>{n.title}</a> : n.title}</h3>
+        {n.Content && (
+          <div class="prose body">
+            <n.Content />
+          </div>
+        )}
+        {n.people.length > 0 && (
+          <p class="meta who">
+            {n.people.map((p, i) => (
+              <>
+                {i > 0 && ', '}
+                {p.href ? <a href={p.href}>{p.name}</a> : p.name}
+              </>
+            ))}
+          </p>
+        )}
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .news {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  li {
+    padding: var(--s4) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  li:first-child {
+    padding-top: 0;
+  }
+
+  .when {
+    margin: 0;
+  }
+
+  h3 {
+    margin: var(--s1) 0 0;
+    font-family: var(--font-slab);
+    font-size: 1.25rem;
+    line-height: 1.3;
+    max-width: var(--measure);
+  }
+
+  .body {
+    margin-top: var(--s2);
+  }
+
+  .body :global(p) {
+    margin: 0;
+  }
+
+  .who {
+    margin-top: var(--s2);
+  }
+</style>

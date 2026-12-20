@@ -32,6 +32,8 @@ const people = defineCollection({
       supervisors: z.array(reference('people')).default([]),
       /** Extra affiliation shown under the title, e.g. "Also at SIDN Labs". */
       note: z.string().optional(),
+      /** Other names this person publishes under, e.g. "Evangelia Anna Markatou". Used to bold their name in author lists. */
+      aliases: z.array(z.string()).default([]),
       /** Extra links shown on the card, e.g. a lab website. */
       links: z.array(z.object({ label: z.string(), href: z.url() })).default([]),
       /** Lower comes first within a role. */
@@ -74,4 +76,31 @@ const courses = defineCollection({
   }),
 });
 
-export const collections = { people, areas, courses };
+/** Former members. One list in src/content/alumni.yaml. */
+const alumni = defineCollection({
+  loader: file('./src/content/alumni.yaml'),
+  schema: z.object({
+    name: z.string(),
+    role: z.enum(['faculty', 'postdoc', 'phd', 'emeritus', 'staff']).optional(),
+    years: z.string().optional(),
+    thesis: z.object({ title: z.string(), url: z.url().optional() }).optional(),
+    now: z.string().optional(),
+    homepage: z.url().optional(),
+    aliases: z.array(z.string()).default([]),
+  }),
+});
+
+/** News items: one Markdown file each in src/content/news. Files starting with "_" are ignored. */
+const news = defineCollection({
+  loader: glob({ pattern: '[!_]*.md', base: './src/content/news' }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    /** Optional link for the title, e.g. the paper, the event or a press article. */
+    link: z.url().optional(),
+    /** Group members the item is about. Their names link to their pages. */
+    people: z.array(reference('people')).default([]),
+  }),
+});
+
+export const collections = { people, areas, courses, news, alumni };

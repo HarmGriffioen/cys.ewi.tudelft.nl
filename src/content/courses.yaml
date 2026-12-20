@@ -48,5 +48,5 @@
   title: "Research in Cyber Security: Hacking Lab"
   level: MSc
   quarter: Q4
-  areas: [network, systems]
+  areas: [network, systems, cryptography]
   lecturers: [harm-griffioen, george-smaragdakis, giovane-moura]

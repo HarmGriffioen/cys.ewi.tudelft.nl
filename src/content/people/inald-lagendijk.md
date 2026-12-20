@@ -9,4 +9,6 @@ profile: "https://www.tudelft.nl/ewi/over-de-faculteit/afdelingen/intelligent-sy
 email: "R.L.Lagendijk@tudelft.nl"
 orcid: "0000-0002-2160-1249"
 order: 2
+dblp: "l/InaldLagendijk"
+aliases: ["Reginald L. Lagendijk"]
 ---

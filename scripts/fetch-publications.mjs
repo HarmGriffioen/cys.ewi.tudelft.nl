@@ -2,10 +2,12 @@
 /**
  * Fetch the group's publications and write src/data/publications.json.
  *
- * Sources, per person file in src/content/people:
- *   - `orcid:` ORCID public API (the authoritative list of works)
- *   - `dblp:`  DBLP person record (used when dblp.org answers; it often blocks scripts)
- * Venue names and author lists are filled in from OpenAlex by DOI.
+ * Primary source: DBLP, through its SPARQL endpoint (sparql.dblp.org; dblp.org itself
+ * blocks scripts). Each person is found by `dblp:` (a DBLP pid such as 245/4471) or else
+ * by `orcid:`. DBLP gives titles, the full author list in order, and the venue.
+ *
+ * Fallback, only when DBLP does not answer at all: ORCID works, with venues and authors
+ * filled in from OpenAlex.
  *
  * Never fails the build: if every source is unreachable, the existing
  * publications.json is kept as is.
@@ -15,7 +17,7 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parse } from 'yaml';
-import { classifyVenue, NOT_A_VENUE } from '../src/data/venues.mjs';
+import { classifyVenue, dblpVenue, NOT_A_VENUE } from '../src/data/venues.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const PEOPLE_DIR = join(ROOT, 'src/content/people');
@@ -25,7 +27,7 @@ const OUT = join(ROOT, 'src/data/publications.json');
 const SINCE = 2018;
 /** Only these roles contribute publication lists (PhD work appears via their supervisors). */
 const ROLES = new Set(['faculty', 'postdoc']);
-const KEEP_TYPES = new Set(['journal-article', 'conference-paper', 'book-chapter', 'article', 'inproceedings']);
+const KEEP_TYPES = new Set(['journal-article', 'conference-paper', 'book-chapter', 'article', 'inproceedings', 'dblp']);
 const NOT_A_PAPER = /(welcome message|message from the|^front matter|^preface|^editorial|^table of contents|^proceedings of)/i;
 
 const UA = 'cys-ewi-tudelft-nl publications fetcher (+https://cys.ewi.tudelft.nl)';
@@ -78,27 +80,71 @@ async function fromOrcid(person) {
   return out;
 }
 
+const DBLP_SPARQL = 'https://sparql.dblp.org/sparql';
+
+async function sparql(query) {
+  const res = await fetch(DBLP_SPARQL, {
+    method: 'POST',
+    headers: {
+      'User-Agent': UA,
+      Accept: 'application/sparql-results+json',
+      'Content-Type': 'application/x-www-form-urlencoded',
+    },
+    body: new URLSearchParams({ query }),
+  });
+  if (!res.ok) throw new Error(`dblp sparql ${res.status}`);
+  return (await res.json()).results.bindings;
+}
+
+/** A person's DBLP URI, from the `dblp:` pid or else from their ORCID. */
+async function dblpPerson(person) {
+  if (person.dblp) return `https://dblp.org/pid/${person.dblp}`;
+  if (!person.orcid) return undefined;
+  const rows = await sparql(
+    `PREFIX dblp: <https://dblp.org/rdf/schema#>
+     SELECT ?p WHERE { ?p dblp:orcid <https://orcid.org/${person.orcid}> } LIMIT 1`,
+  );
+  return rows[0]?.p.value;
+}
+
+/** DBLP appends a number to tell people with the same name apart ("Jane Doe 0001"). */
+const dblpName = (n) => n.replace(/\s\d{4}$/, '');
+
 async function fromDblp(person) {
-  const res = await fetch(`https://dblp.org/pid/${person.dblp}.xml`, { headers: { 'User-Agent': UA } });
-  const text = await res.text();
-  if (!res.ok || !text.trimStart().startsWith('<?xml')) throw new Error(`dblp unavailable (${res.status})`);
-  const out = [];
-  const rx = /<(article|inproceedings)\b[^>]*>([\s\S]*?)<\/\1>/g;
-  for (const [, kind, body] of text.matchAll(rx)) {
-    const tag = (t) => body.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`))?.[1]?.replace(/<[^>]+>/g, '');
-    const ee = [...body.matchAll(/<ee[^>]*>([^<]+)<\/ee>/g)].map((x) => x[1]);
-    const doiUrl = ee.find((u) => u.includes('doi.org/'));
-    out.push({
-      title: tag('title')?.replace(/\.$/, ''),
-      year: Number(tag('year')) || undefined,
-      type: kind,
-      venue: tag('booktitle') ?? tag('journal'),
-      doi: doiUrl?.split('doi.org/')[1]?.toLowerCase(),
-      url: ee[0],
-      authors: [...body.matchAll(/<author[^>]*>([^<]+)<\/author>/g)].map((x) => x[1].replace(/\s\d{4}$/, '')),
-    });
+  const uri = await dblpPerson(person);
+  if (!uri) throw new Error('not found in dblp');
+  const rows = await sparql(
+    `PREFIX dblp: <https://dblp.org/rdf/schema#>
+     SELECT ?pub ?title ?year ?venue ?doi ?ord ?name WHERE {
+       ?pub dblp:authoredBy <${uri}> ; dblp:title ?title ; dblp:yearOfPublication ?year .
+       { ?pub a dblp:Inproceedings } UNION { ?pub a dblp:Article }
+       OPTIONAL { ?pub dblp:publishedIn ?venue }
+       OPTIONAL { ?pub dblp:doi ?doi }
+       ?pub dblp:hasSignature ?sig . ?sig dblp:signatureOrdinal ?ord ; dblp:signatureDblpName ?name .
+     }`,
+  );
+  const byPub = new Map();
+  for (const r of rows) {
+    const key = r.pub.value;
+    const e =
+      byPub.get(key) ??
+      byPub
+        .set(key, {
+          key,
+          title: r.title.value.replace(/\.$/, ''),
+          year: Number(r.year.value),
+          type: 'dblp',
+          venue: r.venue?.value,
+          doi: r.doi?.value.toLowerCase().replace(/^https?:\/\/(dx\.)?doi\.org\//, ''),
+          url: r.doi?.value ?? key,
+          names: new Map(),
+        })
+        .get(key);
+    e.names.set(Number(r.ord.value), dblpName(r.name.value));
   }
-  return out;
+  return [...byPub.values()]
+    .filter((e) => !/\/(journals\/corr|journals\/iacr)\//.test(e.key))
+    .map(({ names, ...e }) => ({ ...e, authors: [...names].sort((x, y) => x[0] - y[0]).map((x) => x[1]) }));
 }
 
 async function openAlexByDoi(dois) {
@@ -155,22 +201,32 @@ async function main() {
   const merged = new Map();
   let okSources = 0;
 
+  // DBLP first. Fall back to ORCID only when DBLP does not answer at all, so the list
+  // keeps one consistent source.
+  const dblpLists = new Map();
+  for (const person of people) {
+    try {
+      dblpLists.set(person.slug, await fromDblp(person));
+    } catch (e) {
+      console.warn(`  dblp ${person.slug}: ${e.message}`);
+    }
+  }
+  const useDblp = dblpLists.size > 0;
+  console.log(useDblp ? `  source: dblp (${dblpLists.size} people)` : '  source: orcid + openalex (dblp unreachable)');
+
   for (const person of people) {
     const lists = [];
-    if (person.orcid) {
+    if (useDblp) {
+      if (dblpLists.has(person.slug)) {
+        lists.push(dblpLists.get(person.slug));
+        okSources++;
+      }
+    } else if (person.orcid) {
       try {
         lists.push(await fromOrcid(person));
         okSources++;
       } catch (e) {
         console.warn(`  orcid ${person.slug}: ${e.message}`);
-      }
-    }
-    if (person.dblp) {
-      try {
-        lists.push(await fromDblp(person));
-        okSources++;
-      } catch (e) {
-        console.warn(`  dblp ${person.slug}: ${e.message}`);
       }
     }
     for (const w of lists.flat()) {
@@ -201,10 +257,14 @@ async function main() {
   }
 
   const entries = [...new Set(merged.values())];
-  const alex = await openAlexByDoi(entries.map((e) => e.doi).filter(Boolean));
-  const missing = entries.filter((e) => !(e.doi && alex.has(e.doi)) && !e.authors?.length);
-  const byTitle = await openAlexByTitle(missing);
-  console.log(`  openalex: ${alex.size} by DOI, ${byTitle.size} of ${missing.length} by title`);
+  let alex = new Map();
+  let byTitle = new Map();
+  if (!useDblp) {
+    alex = await openAlexByDoi(entries.map((e) => e.doi).filter(Boolean));
+    const missing = entries.filter((e) => !(e.doi && alex.has(e.doi)) && !e.authors?.length);
+    byTitle = await openAlexByTitle(missing);
+    console.log(`  openalex: ${alex.size} by DOI, ${byTitle.size} of ${missing.length} by title`);
+  }
 
   const publications = entries
     .map((e) => {
@@ -213,7 +273,7 @@ async function main() {
       // Prefer a real venue: OpenAlex sometimes matches the arXiv preprint instead of the published paper.
       const candidates = [a?.primary_location?.source?.display_name, e.venue].filter(Boolean);
       const venueName = candidates.find((n) => !NOT_A_VENUE.test(n)) ?? candidates[0] ?? '';
-      const v = classifyVenue(venueName);
+      const v = (e.key && dblpVenue(e.key, venueName)) || classifyVenue(venueName);
       return {
         id: doi ?? norm(e.title).slice(0, 80).replace(/ /g, '-'),
         title: cleanTitle(e.title),

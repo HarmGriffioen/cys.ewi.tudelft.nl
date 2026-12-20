@@ -1,0 +1,125 @@
+# Former members of the group, shown under "Alumni" on the People page.
+# Their names are also set in bold in the author lists of the publications.
+# Source: "Emeriti and previous staff" on the TU Delft group page (December 2026).
+#
+# Fields (only id and name are required):
+#   role:     faculty, postdoc, phd, emeritus or staff (what they were in the group)
+#   years:    e.g. "2019–2024"
+#   thesis:   PhD thesis title and link, e.g. { title: "...", url: "https://repository.tudelft.nl/..." }
+#   now:      current position, e.g. "Researcher at SIDN Labs"
+#   homepage: link for the name
+
+- id: zekeriya-erkin
+  name: "Zekeriya Erkin"
+- id: mikhail-glazunov
+  name: "Mikhail Glazunov"
+- id: yanqi-qiao
+  name: "Yanqi Qiao"
+- id: clinton-cao
+  name: "Clinton Cao"
+- id: mauro-conti
+  name: "Mauro Conti"
+- id: stefano-cecconello
+  name: "Stefano Cecconello"
+- id: jan-van-den-berg
+  name: "Jan van den Berg"
+- id: guilherme-perin
+  name: "Guilherme Perin"
+- id: laurens-bliek
+  name: "Laurens Bliek"
+- id: azqa-nadeem
+  name: "Azqa Nadeem"
+- id: bart-hermans
+  name: "Bart Hermans"
+- id: evgeni-aizenberg
+  name: "Evgeni Aizenberg"
+- id: nino-pellegrino
+  name: "Nino Pellegrino"
+- id: wouter-jehee
+  name: "Wouter Jehee"
+- id: andrea-agiollo
+  name: "Andrea Agiollo"
+- id: zeshun-shi
+  name: "Zeshun Shi"
+- id: huanhuan-chen
+  name: "Huanhuan Chen"
+- id: jelle-vos
+  name: "Jelle Vos"
+- id: daniel-vos
+  name: "Daniël Vos"
+- id: huimin-li
+  name: "Huimin Li"
+- id: christian-doerr
+  name: "Christian Doerr"
+- id: apostolis-zarras
+  name: "Apostolis Zarras"
+- id: luca-mariot
+  name: "Luca Mariot"
+- id: christian-hammerschmidt
+  name: "Christian Hammerschmidt"
+- id: sofia-tsoni
+  name: "Sofia Tsoni"
+- id: miray-aysen
+  name: "Miray Aysen"
+- id: robert-baumgartner
+  name: "Robert Baumgartner"
+- id: weverton-cordeiro
+  name: "Weverton Cordeiro"
+- id: ruud-de-jong
+  name: "Ruud de Jong"
+- id: vincent-ghiette
+  name: "Vincent Ghiette"
+- id: leo-weissbart
+  name: "Léo Weissbart"
+- id: f-w-dekker
+  name: "F.W. Dekker"
+- id: tianyu-li
+  name: "Tianyu Li"
+- id: jing-xu
+  name: "Jing Xu"
+- id: bart-vastenhouw
+  name: "Bart Vastenhouw"
+- id: pieter-hartel
+  name: "Pieter Hartel"
+- id: jan-van-der-lubbe
+  name: "Jan van der Lubbe"
+- id: oguzhan-ersoy
+  name: "Oguzhan Ersoy"
+- id: mark-luchs
+  name: "Mark Luchs"
+- id: sicco-verwer
+  name: "Sicco Verwer"
+- id: zakaria-najm
+  name: "Zakaria Najm"
+- id: enrico-bassetti
+  name: "Enrico Bassetti"
+- id: azade-rezaeezade
+  name: "Azade Rezaeezade"
+- id: rui-wang
+  name: "Rui Wang"
+- id: marwan-khabbaz
+  name: "Marwan Khabbaz"
+- id: stjepan-picek
+  name: "Stjepan Picek"
+- id: jorrit-van-assen
+  name: "Jorrit van Assen"
+- id: marina-krcek
+  name: "Marina Krcek"
+- id: philip-zimmermann
+  name: "Philip Zimmermann"
+- id: daniel-meinsma
+  name: "Daniël Meinsma"
+- id: chibuike-ugwuoke
+  name: "Chibuike Ugwuoke"
+- id: mark-roeling
+  name: "Mark Roeling"
+- id: chhagan-lal
+  name: "Chhagan Lal"
+- id: lichao-wu
+  name: "Lichao Wu"
+- id: shihui-fu
+  name: "Shihui Fu"
+- id: roland-kromes
+  name: "Roland Kromes"
+- id: stefanos-koffas
+  name: "Stefanos Koffas"

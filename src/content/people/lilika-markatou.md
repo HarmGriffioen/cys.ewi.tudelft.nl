@@ -10,4 +10,6 @@ profile: "https://www.tudelft.nl/en/eemcs/the-faculty/departments/intelligent-sy
 email: "E.A.Markatou@tudelft.nl"
 orcid: "0009-0005-3902-977X"
 order: 7
+dblp: "203/2740"
+aliases: ["Evangelia Anna Markatou"]
 ---

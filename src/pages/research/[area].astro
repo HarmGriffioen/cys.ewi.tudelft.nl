@@ -3,7 +3,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PersonCard from '../../components/PersonCard.astro';
 import PubList from '../../components/PubList.astro';
-import { getAreas, getPeople, inArea, makeMemberMatcher, publications, type Area, url } from '../../lib/data';
+import { getAreas, getPeople, inArea, makeMemberMatcher, getAlumni, publications, type Area, url } from '../../lib/data';
 
 export async function getStaticPaths() {
   const areas = await getAreas();
@@ -25,7 +25,7 @@ const { Content } = await render(area);
 const people = await getPeople();
 const byId = new Map(people.map((p) => [p.id, p]));
 const members = people.filter((p) => inArea(p, area.id) && p.data.role !== 'support');
-const isMember = makeMemberMatcher(people);
+const isMember = makeMemberMatcher([...people, ...(await getAlumni())]);
 
 const areaAuthors = new Set(members.filter((p) => p.data.role === 'faculty' || p.data.role === 'postdoc').map((p) => p.id));
 const recent = publications.filter((p) => p.members.some((m) => areaAuthors.has(m))).slice(0, 8);

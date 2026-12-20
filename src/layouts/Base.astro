@@ -98,7 +98,13 @@ const updated = new Date(pubs.generatedAt).toLocaleDateString('en-GB', { day: 'n
             {intro && <p class="intro">{intro}</p>}
             <slot name="panel" />
           </div>
-          {isHome && <p class="unit">{site.unit.join(' · ')}</p>}
+          {
+            Astro.slots.has('panel-foot') && (
+              <div class="panel-foot">
+                <slot name="panel-foot" />
+              </div>
+            )
+          }
         </div>
       </header>
 
@@ -119,7 +125,7 @@ const updated = new Date(pubs.generatedAt).toLocaleDateString('en-GB', { day: 'n
             {site.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
           </ul>
         </div>
-        <p class="meta">Publication lists come from ORCID and OpenAlex, last updated {updated}.</p>
+        <p class="meta">Publication lists come from DBLP, last updated {updated}.</p>
       </footer>
     </div>
   </body>
@@ -243,13 +249,12 @@ const updated = new Date(pubs.generatedAt).toLocaleDateString('en-GB', { day: 'n
     max-width: 34ch;
   }
 
-  .unit {
-    margin-top: var(--s5);
-    font-size: 0.875rem;
-    line-height: 1.5;
-    max-width: 40ch;
-    color: #fff;
+  /* Facts at the foot of the panel: pushed down, away from the title and mission. */
+  .panel-foot {
+    margin-top: auto;
+    padding-top: var(--s5);
   }
+
 
   /* Navigation */
   .topnav {
@@ -354,20 +359,16 @@ const updated = new Date(pubs.generatedAt).toLocaleDateString('en-GB', { day: 'n
       padding-top: var(--s4);
     }
 
-    .unit {
-      display: none;
-    }
 
     .topnav {
       padding: var(--s2) var(--s3);
     }
 
+    /* Six links do not fit one row on a phone: wrap to a second row, never hide one off-screen. */
     .topnav ul {
-      flex-wrap: nowrap;
-      justify-content: space-between;
-      gap: 0 0.875rem;
-      overflow-x: auto;
-      scrollbar-width: none;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      gap: 0 1.125rem;
     }
 
     .topnav a {

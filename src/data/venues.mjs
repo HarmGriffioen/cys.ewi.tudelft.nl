@@ -79,3 +79,94 @@ export function classifyVenue(raw) {
       : tidy;
   return { short: cased, tier: 5 };
 }
+
+/**
+ * DBLP streams (the "conf/ccs" part of a DBLP record key) for the venues above.
+ * Keys are more reliable than venue names: DBLP abbreviates names ("SP", "USS").
+ */
+const DBLP_STREAMS = {
+  'conf/sp': 'IEEE S&P',
+  'conf/uss': 'USENIX Security',
+  'conf/ccs': 'ACM CCS',
+  'conf/ndss': 'NDSS',
+  'conf/imc': 'IMC',
+  'conf/sigcomm': 'ACM SIGCOMM',
+  'conf/conext': 'CoNEXT',
+  'journals/pacmnet': 'CoNEXT',
+  'conf/pam': 'PAM',
+  'conf/tma': 'TMA',
+  'conf/sigmetrics': 'SIGMETRICS',
+  'journals/pomacs': 'SIGMETRICS',
+  'journals/ton': 'IEEE/ACM ToN',
+  'journals/ccr': 'ACM CCR',
+  'conf/www': 'The Web Conference',
+  'conf/eurosp': 'IEEE EuroS&P',
+  'journals/popets': 'PoPETs',
+  'conf/raid': 'RAID',
+  'conf/acsac': 'ACSAC',
+  'conf/asiaccs': 'ACM AsiaCCS',
+  'conf/esorics': 'ESORICS',
+  'conf/dimva': 'DIMVA',
+  'conf/ecrime': 'eCrime',
+  'journals/compsec': 'Computers & Security',
+  'journals/tifs': 'IEEE TIFS',
+  'journals/tdsc': 'IEEE TDSC',
+  'journals/tops': 'ACM TOPS',
+  'journals/ieeesp': 'IEEE Security & Privacy Magazine',
+  'conf/eurosys': 'EuroSys',
+  'conf/dsn': 'IEEE/IFIP DSN',
+  'conf/camad': 'IEEE CAMAD',
+  'conf/infocom': 'IEEE INFOCOM',
+  'conf/networking': 'IFIP Networking',
+  'conf/acns': 'ACNS',
+  'conf/eurosec': 'EuroSec',
+  'conf/usenix': 'USENIX ATC',
+  'journals/pvldb': 'VLDB',
+  'conf/icml': 'ICML',
+  'conf/podc': 'ACM PODC',
+  'journals/tissec': 'ACM TOPS',
+  // Venues that appear only through DBLP: [name on the page, tier].
+  'conf/IEEEares': ['ARES', 3],
+  'conf/csfw': ['IEEE CSF', 3],
+  'conf/codaspy': ['ACM CODASPY', 3],
+  'conf/isw': ['ISC', 3],
+  'conf/securecomm': ['SecureComm', 3],
+  'conf/pst': ['PST', 3],
+  'conf/wifs': ['IEEE WIFS', 3],
+  'conf/anrw': ['ANRW', 2],
+  'conf/cnsm': ['CNSM', 2],
+  'conf/noms': ['IEEE/IFIP NOMS', 2],
+  'journals/tnsm': ['IEEE TNSM', 2],
+  'conf/hotnets': ['ACM HotNets', 2],
+  'conf/ancs': ['ANCS', 2],
+  'journals/cn': ['Computer Networks', 2],
+  'journals/jnsm': ['JNSM', 2],
+  'journals/rfc': ['IETF RFC', 2],
+  'conf/icdcs': ['IEEE ICDCS', 4],
+  'conf/middleware': ['Middleware', 4],
+  'conf/iclr': ['ICLR', 4],
+  'conf/bigdataconf': ['IEEE BigData', 4],
+  'conf/icwsm': ['ICWSM', 4],
+  'journals/cacm': ['Communications of the ACM', 5],
+  'journals/access': ['IEEE Access', 5],
+  'journals/kbs': ['Knowledge-Based Systems', 5],
+  'journals/tcs': ['Theoretical Computer Science', 5],
+};
+
+/** Venue names that mark a workshop, poster or companion volume, not the main venue. */
+const SIDE_EVENT = /@|workshop|poster|demo|abstract|companion|adjunct|student/i;
+
+/**
+ * Classify a DBLP record by its key ("https://dblp.org/rec/conf/ccs/...") and DBLP venue name.
+ * Unmapped venues keep DBLP's own short name in tier 5.
+ */
+export function dblpVenue(key, venueName = '') {
+  const name = venueName.replace(/\s*\(\d+\)$/, '').trim();
+  const stream = key.match(/\/rec\/((?:conf|journals)\/[^/]+)\//)?.[1];
+  let entry = stream && DBLP_STREAMS[stream];
+  if (stream === 'conf/ccs' && /asia/i.test(name)) entry = 'ACM AsiaCCS';
+  // EuroSec is itself a workshop, held with EuroSys ("EuroSec@EuroSys").
+  if (!entry || (stream !== 'conf/eurosec' && SIDE_EVENT.test(name))) return name ? { short: name, tier: 5 } : undefined;
+  if (Array.isArray(entry)) return { short: entry[0], tier: entry[1] };
+  return { short: entry, tier: VENUES.find((x) => x.short === entry)?.tier ?? 5 };
+}

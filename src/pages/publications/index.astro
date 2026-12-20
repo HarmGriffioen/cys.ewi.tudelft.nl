@@ -1,10 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PubList from '../../components/PubList.astro';
-import { getPeople, makeMemberMatcher, publications, pubsSince, TIERS, type Publication } from '../../lib/data';
+import { getPeople, makeMemberMatcher, getAlumni, publications, pubsSince, TIERS, type Publication } from '../../lib/data';
 
 const people = await getPeople();
-const isMember = makeMemberMatcher(people);
+const isMember = makeMemberMatcher([...people, ...(await getAlumni())]);
 const authorsInData = new Set(publications.flatMap((p) => p.members));
 const filterPeople = people.filter((p) => authorsInData.has(p.id));
 
@@ -79,7 +79,7 @@ const total = publications.length;
   {
     publications.length === 0 && (
       <p class="empty">
-        No publications loaded yet. Run <code>npm run pubs</code> to fetch them from ORCID, or wait for the next scheduled
+        No publications loaded yet. Run <code>npm run pubs</code> to fetch them from DBLP, or wait for the next scheduled
         build.
       </p>
     )
